@@ -1,5 +1,5 @@
 {
-  "revision": "9fad640d-3c7f-4af0-a64b-f993494916a9",
+  "revision": "0d627490-d912-4613-ae14-9564cfeacad5",
   "items": [
     {
       "id": "sheet-films-order-17",
@@ -1045,25 +1045,6 @@
       "plannedOn": "",
       "plannedTime": "",
       "created": "2026-11-20T20:10:06.440530954Z"
-    },
-    {
-      "id": "3a892c19-f1fb-4539-84a7-34e5af468bd5",
-      "title": "Как сохнет краска",
-      "viewer": "",
-      "source": "big_data",
-      "rewardTitle": "",
-      "category": "",
-      "status": "queued",
-      "rating": null,
-      "poster": "",
-      "autoPoster": "",
-      "runtime": null,
-      "note": "",
-      "watchedOn": "",
-      "orderedOn": "2026-11-23",
-      "plannedOn": "",
-      "plannedTime": "",
-      "created": "2026-11-23T19:27:28.591Z"
     }
   ],
   "seen": [
