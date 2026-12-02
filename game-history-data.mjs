@@ -52,7 +52,7 @@ export function historyGames(history, plans = [], from = '', to = '', metadata =
     return { ...metadata[gameKey(category.name)], ...plan,
       averageMinutes: plan?.averageMinutes || metadata[gameKey(category.name)]?.averageMinutes || null,
       id: key, title: category.name || plan?.title || key,
-      poster: category.poster || plan?.poster || '', seconds: from || to ? total : history.seconds?.[key] ?? total,
+      poster: category.poster || plan?.poster || '', seconds: from || to ? total : Object.hasOwn(history.seconds || {}, key) ? history.seconds[key] : total,
       sessions, days: new Set(sessions.map(s => s.day)).size,
       lastAt: sessions.length ? Math.max(...sessions.map(s => s.end - 1)) : 0,
       firstAt: sessions.length ? Math.min(...sessions.map(s => s.start)) : 0 };

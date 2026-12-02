@@ -62,6 +62,7 @@ test('unclassified archives never count as game time; old totals still work', ()
 });
 test('category named Constructor is counted as a normal game', () => {
   const first = recordSample({}, sample('Constructor', 100), 1000);
+  assert.equal(historyGames(first)[0].seconds, 0);
   const next = recordSample(first, sample('Constructor', 160), 1060);
   assert.equal(next.seconds.constructor, 60);
 });
