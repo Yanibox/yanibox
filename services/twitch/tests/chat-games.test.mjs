@@ -101,6 +101,24 @@ test('game history CAS failure retains sample for retry, no extra time after lon
   assert.equal(games.status.state, 'error');
 });
 
+test('game tracking clears old 404 when configuration becomes available in browser mode', async t => {
+  const { store } = fixture(t); store.set('oauth', { access_token: 'token' });
+  let published = false;
+  const games = new GameTime({ ...config(), trackGames: true }, store, {
+    helix: async () => { throw new Error('Must not sample before handover'); }
+  }, {
+    read: async () => {
+      if (!published) throw new Error('GitHub: HTTP 404.');
+      return { data: { mode: 'browser' } };
+    }
+  });
+  await games.tick(); assert.equal(games.status.state, 'error');
+  published = true;
+  await games.tick();
+  assert.equal(games.status.state, 'standby');
+  assert.equal(games.status.error, '');
+});
+
 test('online SQLite backup is consistent and contains pending orders', t => {
   const { store, dir } = fixture(t); store.capture({ id: 'backup-order', user_input: 'film' });
   execFileSync(process.execPath, ['services/twitch/backup.mjs'], { env: { ...process.env, DATA_DIR: dir }, stdio: 'pipe' });

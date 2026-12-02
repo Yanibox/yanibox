@@ -1,7 +1,8 @@
 const byId = id => document.getElementById(id);
 const labels = { stopped: 'Остановлен', connecting: 'Подключение', reconnecting: 'Переподключение',
   needs_login: 'Нужен вход Twitch', choose_rewards: 'Выбери награды', listening: 'Слушает', revoked: 'Подписка отозвана',
-  idle: 'Ожидание', publishing: 'Публикация', error: 'Ошибка', checking: 'Сверка', ok: 'Проверено', partial: 'Частичная сверка' };
+  idle: 'Ожидание', publishing: 'Публикация', error: 'Ошибка', checking: 'Сверка', ok: 'Проверено', partial: 'Частичная сверка',
+  standby: 'Ожидает переключения на HP', sampling: 'Считает время игр' };
 const time = value => value ? new Date(value).toLocaleString('ru-RU', { timeZone: 'Europe/Moscow' }) : '—';
 let authenticated = false;
 let polling = false;

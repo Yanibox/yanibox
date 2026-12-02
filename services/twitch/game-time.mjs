@@ -16,7 +16,7 @@ export class GameTime {
       // Sampling moves only after the actual GitHub configuration switches to HP.
       const { data: receiver } = await this.publisher.read('data/twitch-service.json');
       if (receiver.mode !== 'server' || !receiver.trackGames || receiver.dashboardUrl !== this.config.baseUrl) {
-        this.status.state = 'standby'; return;
+        this.status.state = 'standby'; this.status.error = ''; return;
       }
       let state = this.store.get('gameTime');
       if (!state) {
