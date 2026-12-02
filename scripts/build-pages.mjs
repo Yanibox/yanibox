@@ -13,7 +13,7 @@ const publicFiles = [
   'data/cinema-wallpaper.webp', 'data/schedule.json', 'schedule.html', 'schedule.mjs',
   'schedule-data.mjs', 'schedule-admin.mjs', 'games-admin.mjs', 'showcase-owner.mjs',
   'games.html', 'games.css', 'games.mjs', 'games-data.mjs', 'data/games.json',
-  'twitch-service-config.mjs', 'data/twitch-service.json'
+  'twitch-service-config.mjs', 'data/twitch-service.json', 'showcase-owner-data.mjs'
 ];
 const watchtime = buildWatchtime(process.env.WATCHTIME_CACHE_URL);
 const { items } = checkData(JSON.parse(await readFile('data/movies.json', 'utf8')));

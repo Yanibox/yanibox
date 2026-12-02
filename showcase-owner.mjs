@@ -1,105 +1,160 @@
-import { element, film, statuses } from './core.mjs';
-import { checkOwner, readGithub, writeGithub } from './github.mjs';
+import { element, statuses } from './core.mjs';
+import { checkOwner, readGithub } from './github.mjs';
+import { movieChange, moscowToday, MovieConflict, publishMovieChange } from './showcase-owner-data.mjs';
 
 const repo = 'Yanibox/yanibox';
-const editable = ['status', 'plannedOn', 'plannedTime', 'rating'];
+const editorFields = ['title', 'viewer', 'source', 'category', 'status', 'rating', 'runtime',
+  'poster', 'note', 'watchedOn', 'orderedOn', 'plannedOn', 'plannedTime'];
 
-export function ownerTools(onChange, onSave) {
-  const toggle = document.getElementById('owner-toggle');
-  const dialog = document.getElementById('owner-dialog');
-  const title = document.getElementById('owner-title');
-  const message = document.getElementById('owner-message');
-  const login = document.getElementById('owner-login');
-  const editor = document.getElementById('owner-editor');
-  const plan = document.getElementById('owner-plan');
+export function ownerTools(onChange, onCatalog) {
+  const byId = id => document.getElementById(id);
+  const toggle = byId('owner-toggle'), add = byId('owner-add');
+  const dialog = byId('owner-dialog'), title = byId('owner-title');
+  const message = byId('owner-message'), feedback = byId('owner-feedback');
+  const login = byId('owner-login'), editor = byId('owner-editor');
   const fields = editor.elements;
-  let token = '';
-  let active;
-  let busy = false;
+  let token = '', active, busy = false, stagedChange, stagedValues;
 
   for (const [value, label] of Object.entries(statuses)) fields.status.add(new Option(label, value));
-  function updatePlan() {
-    plan.hidden = fields.status.value !== 'planned';
-    fields.plannedOn.required = !plan.hidden;
-    fields.plannedOn.disabled = fields.plannedTime.disabled = plan.hidden;
+  function updateDates(defaultDate = false) {
+    const planned = fields.status.value === 'planned', watched = fields.status.value === 'watched';
+    byId('owner-plan').hidden = !planned;
+    fields.plannedOn.required = planned;
+    fields.plannedOn.disabled = fields.plannedTime.disabled = !planned;
+    byId('owner-watched').hidden = !watched;
+    fields.watchedOn.disabled = !watched;
+    if (defaultDate && watched && !fields.watchedOn.value) fields.watchedOn.value = moscowToday();
   }
-  fields.status.addEventListener('change', updatePlan);
+  fields.status.addEventListener('change', () => updateDates(true));
 
-  function open(item) {
+  function open(item, preset) {
+    if (busy) return;
     active = item;
-    title.textContent = item?.title || 'Режим владельца';
+    stagedChange = stagedValues = undefined;
+    title.textContent = item ? 'Редактировать фильм' : token ? 'Добавить фильм' : 'Режим владельца';
     message.textContent = '';
-    login.hidden = Boolean(item);
-    editor.hidden = !item;
-    if (item) {
-      for (const field of editable) fields[field].value = item[field] ?? '';
-      updatePlan();
+    login.hidden = Boolean(token);
+    editor.hidden = !token;
+    if (token) {
+      editor.reset();
+      for (const field of editorFields) fields[field].value = item?.[field] ?? '';
+      fields.status.value = preset || item?.status || 'queued';
+      byId('owner-delete').hidden = !item;
+      byId('owner-reward').textContent = item?.rewardTitle ? 'Награда Twitch: ' + item.rewardTitle : '';
+      updateDates(Boolean(preset));
     }
     dialog.showModal();
+    if (token) (preset === 'planned' ? fields.plannedOn : fields.title).focus();
   }
-
+  function updateOwner() {
+    toggle.textContent = token ? 'Выйти из режима владельца' : 'Режим владельца';
+    toggle.setAttribute('aria-pressed', String(Boolean(token)));
+    add.hidden = !token;
+    byId('owner-controls-hint').hidden = !token;
+    onChange();
+  }
   toggle.addEventListener('click', () => {
     if (busy) return;
     if (!token) return open();
-    token = '';
-    active = undefined;
-    toggle.textContent = 'Режим владельца';
-    onChange();
+    token = ''; active = undefined;
+    feedback.textContent = 'Режим владельца выключен.';
+    updateOwner();
   });
+  add.addEventListener('click', () => open());
 
-  async function run(event, action) {
-    if (event.submitter?.formMethod === 'dialog') return;
-    event.preventDefault();
+  async function run(action) {
     if (busy) return;
-    const submit = event.currentTarget.querySelector('[type="submit"]');
-    busy = submit.disabled = true;
-    message.textContent = 'Подождите…';
-    try { await action(); }
-    catch (error) { message.textContent = error.message; }
-    finally { busy = submit.disabled = false; }
-  }
-
-  login.addEventListener('submit', event => void run(event, async () => {
-    const credential = login.elements.credential;
-    const candidate = credential.value.trim();
-    credential.value = '';
-    await checkOwner(repo, candidate);
-    if (!dialog.open) return;
-    token = candidate;
-    toggle.textContent = 'Выйти из режима владельца';
-    dialog.close();
+    busy = true;
+    toggle.disabled = add.disabled = true;
+    editor.inert = login.inert = true;
+    if (dialog.open) message.textContent = 'Сохраняем на GitHub…';
+    feedback.textContent = 'Сохраняем на GitHub…';
     onChange();
-  }));
+    try { await action(); }
+    catch (error) {
+      if (error instanceof MovieConflict && token) {
+        try { onCatalog((await readGithub(repo, token, 'main')).data, false); } catch { /* Keep the editable draft. */ }
+      }
+      feedback.textContent = error.message;
+      if (dialog.open) message.textContent = error.message;
+    } finally {
+      busy = false;
+      toggle.disabled = add.disabled = false;
+      editor.inert = login.inert = false;
+      onChange();
+    }
+  }
+  dialog.addEventListener('cancel', event => { if (busy) event.preventDefault(); });
+  byId('owner-close').addEventListener('click', () => { if (!busy) dialog.close(); });
+  byId('owner-login-close').addEventListener('click', () => { if (!busy) dialog.close(); });
 
-  editor.addEventListener('submit', event => void run(event, async () => {
-    if (!token || !active) return;
+  login.addEventListener('submit', event => {
+    event.preventDefault();
+    const candidate = login.elements.credential.value.trim();
+    login.elements.credential.value = '';
+    void run(async () => {
+      await checkOwner(repo, candidate);
+      const { data } = await readGithub(repo, candidate, 'main');
+      token = candidate;
+      dialog.close();
+      onCatalog(data, false);
+      feedback.textContent = 'Режим владельца включён. Управление доступно на карточках.';
+      updateOwner();
+    });
+  });
+  async function publish(action, text) {
+    const data = await publishMovieChange(repo, token, action);
+    onCatalog(data, true);
+    feedback.textContent = text + ' Сохранено на GitHub; публичная витрина обновится после публикации.';
+    if (dialog.open) dialog.close();
+  }
+  editor.addEventListener('submit', event => {
+    event.preventDefault();
     const values = Object.fromEntries(new FormData(editor));
-    const { data } = await readGithub(repo, token, 'main');
-    const latest = data.items.find(item => item.id === active.id);
-    if (!latest) throw new Error('Фильм удалён. Обнови витрину.');
-    if (editable.some(field => active[field] !== latest[field])) {
-      onSave(latest);
-      active = latest;
-      for (const field of editable) fields[field].value = latest[field] ?? '';
-      updatePlan();
-      throw new Error('Данные уже изменились. Проверь свежие значения и повтори сохранение.');
+    values.watchedOn = values.status === 'watched' ? values.watchedOn || moscowToday() : '';
+    if (active && values.title.trim() !== active.title) values.autoPoster = '';
+    let change;
+    try {
+      const signature = JSON.stringify(values);
+      if (!stagedChange || stagedValues !== signature) {
+        stagedChange = movieChange(active, values);
+        stagedValues = signature;
+      }
+      change = stagedChange;
     }
-    const updated = film({ ...latest, ...values }, latest);
-    if (editable.some(field => latest[field] !== updated[field])) {
-      await writeGithub(repo, token, { ...data, items: data.items.map(item => item.id === updated.id ? updated : item) });
-    }
-    active = updated;
-    onSave(updated);
-    message.textContent = 'Сохранено. Изменения появятся у зрителей после публикации сайта.';
-  }));
+    catch (error) { message.textContent = error.message; return; }
+    void run(() => publish(change, active ? 'Фильм обновлён.' : 'Фильм добавлен.'));
+  });
+  function remove(item) {
+    if (busy || !token || !confirm(`Удалить «${item.title}» из витрины? Заказ с этим ID повторно не добавится с HP.`)) return;
+    void run(() => publish({ kind: 'delete', id: item.id, base: item }, 'Фильм удалён.'));
+  }
+  byId('owner-delete').addEventListener('click', () => { if (active) remove(active); });
 
   return {
+    get active() { return Boolean(token); },
+    get busy() { return busy; },
+    async readCatalog() { return token ? (await readGithub(repo, token, 'main')).data : null; },
     forMovie(item) {
       if (!token) return null;
-      const button = element('button', 'Править карточку', 'quiet-button');
-      button.type = 'button';
-      button.addEventListener('click', () => { if (!busy) open(item); });
-      return button;
+      const actions = element('div', null, 'owner-card-actions');
+      const button = (label, action, className = '') => {
+        const node = element('button', label, 'quiet-button ' + className);
+        node.type = 'button'; node.disabled = busy;
+        node.addEventListener('click', action);
+        return node;
+      };
+      if (item.status !== 'watched') actions.append(button('✓ Посмотрели', () => {
+        const change = movieChange(item, { status: 'watched', watchedOn: item.watchedOn || moscowToday() });
+        void run(() => publish(change, 'Фильм отмечен просмотренным.'));
+      }, 'owner-watched-button'));
+      if (item.status === 'queued') actions.append(button('Запланировать', () => open(item, 'planned')));
+      if (item.status !== 'queued') actions.append(button('В очередь', () => {
+        const change = movieChange(item, { status: 'queued', watchedOn: '' });
+        void run(() => publish(change, 'Фильм возвращён в очередь.'));
+      }));
+      actions.append(button('Изменить', () => open(item)), button('Удалить', () => remove(item), 'owner-danger'));
+      return actions;
     }
   };
 }
