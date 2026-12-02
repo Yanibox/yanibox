@@ -86,6 +86,36 @@ test('activation needs live receiver and no unpublished orders', async t => {
   assert.equal(activated, 1); assert.equal(store.get('siteMode'), 'server');
 });
 
+test('direct OAuth navigation retains HP port, uses Twitch and returns to HP after callback', async t => {
+  const { request, login, api, cfg } = web(t);
+  cfg.baseUrl = 'https://yanibox-1.taild8f8c2.ts.net:10443';
+  cfg.redirectUri = cfg.baseUrl + '/oauth/callback';
+  const guest = await request('/oauth/start');
+  assert.equal(guest.status, 303);
+  assert.equal(guest.headers.location, cfg.baseUrl + '/');
+  const cookie = await login();
+  const start = await request('/oauth/start', { cookie });
+  assert.equal(start.status, 303);
+  const target = new URL(start.headers.location);
+  assert.equal(target.origin, 'https://id.twitch.tv');
+  assert.equal(target.pathname, '/oauth2/authorize');
+  assert.equal(target.searchParams.get('redirect_uri'), cfg.redirectUri);
+  assert.equal(target.searchParams.get('response_type'), 'code');
+  api.exchange = async () => {};
+  const callback = await request('/oauth/callback?code=good&state=' + target.searchParams.get('state'), { cookie });
+  assert.equal(callback.status, 303);
+  assert.equal(callback.headers.location, cfg.baseUrl + '/?twitch=connected');
+  assert.equal((await request('/oauth/callback?code=good&state=' + target.searchParams.get('state'), { cookie })).status, 400);
+});
+
+test('HP connect link goes directly to server OAuth and site admin opens separately', async t => {
+  const { request } = web(t);
+  const page = await request('/');
+  assert.equal(page.status, 200);
+  assert.match(page.text, /id="connect"[^>]*href="\/oauth\/start"/);
+  assert.match(page.text, /href="https:\/\/yanibox.github.io\/yanibox\/admin.html" target="_blank"/);
+});
+
 test('reward configuration rejects unknown reward IDs', async t => {
   const { request, login, store } = web(t); const cookie = await login();
   assert.equal((await request('/api/rewards', { method: 'POST', body: { rewardIds: ['other'] }, cookie })).status, 400);

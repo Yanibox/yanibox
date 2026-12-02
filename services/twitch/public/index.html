@@ -6,11 +6,11 @@
   <meta name="robots" content="noindex">
   <title>Afterchat · домашний сервер</title>
   <link rel="stylesheet" href="/style.css">
-  <script src="/app.js" defer></script>
+  <script src="/app.js?v=server-oauth" defer></script>
 </head>
 <body>
 <main>
-  <header><a href="https://yanibox.github.io/yanibox/admin.html">← Afterchat</a><h1>Домашний сервер HP</h1><p>Заказы Twitch принимаются здесь. Браузер и основной компьютер можно закрыть.</p></header>
+  <header><a href="https://yanibox.github.io/yanibox/admin.html" target="_blank" rel="noopener noreferrer">Админка сайта ↗</a><h1>Домашний сервер HP</h1><p>Заказы Twitch принимаются здесь. Браузер и основной компьютер можно закрыть.</p></header>
   <section id="login" class="panel">
     <h2>Вход владельца</h2>
     <form id="login-form"><label>Ключ панели HP<input id="token" type="password" autocomplete="current-password" required></label><button type="submit">Войти</button></form>
@@ -27,7 +27,7 @@
       <h2>1. Подключить Twitch</h2>
       <p>В консоли приложения Twitch добавь этот адрес возврата:</p><code id="redirect"></code>
       <p>Входи аккаунтом владельца канала. Разрешение на управление наградами позволяет создавать награды с восстановлением заказов. При включённой обработке чата запрашивается и его чтение для счётчика смайлов и привязки профилей. Сервис сам не выполняет и не отменяет заказы в Twitch.</p>
-      <button id="connect" type="button">Подключить Twitch</button>
+      <a id="connect" class="button" href="/oauth/start">Подключить Twitch на HP</a>
     </section>
     <section class="panel">
       <h2>2. Выбрать награды для фильмов</h2>

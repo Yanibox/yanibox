@@ -93,7 +93,6 @@ action('login-form', async () => {
   await request('/api/login', { token }); await status();
 }, 'submit');
 action('logout', async () => { await request('/api/logout', {}); showLogin(); });
-action('connect', async () => { const { url } = await request('/api/oauth/start', {}); location.assign(url); });
 action('rewards-form', async () => {
   const rewardIds = [...byId('rewards').querySelectorAll('input:checked')].map(input => input.value);
   await request('/api/rewards', { rewardIds });

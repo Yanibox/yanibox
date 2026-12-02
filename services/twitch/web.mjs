@@ -27,6 +27,16 @@ export function createWeb(config, store, api, receiver, publisher) {
   const purge = () => {
     for (const map of [sessions, attempts, oauth]) for (const [key, entry] of map) if (entry.expires < Date.now()) map.delete(key);
   };
+  const authorizationUrl = sid => {
+    purge();
+    // Both entry points use the same session-bound, one-time authorization.
+    for (const [key, entry] of oauth) if (entry.sid === sid) oauth.delete(key);
+    const state = secret();
+    oauth.set(state, { sid, expires: Date.now() + 10 * 60000 });
+    const params = new URLSearchParams({ client_id: config.clientId, redirect_uri: config.redirectUri,
+      response_type: 'code', scope: 'channel:manage:redemptions' + (config.chatEnabled ? ' user:read:chat' : ''), state, force_verify: 'true' });
+    return 'https://id.twitch.tv/oauth2/authorize?' + params;
+  };
   const cleanup = setInterval(purge, 60000);
   cleanup.unref();
   const server = createServer(async (request, response) => {
@@ -55,6 +65,10 @@ export function createWeb(config, store, api, receiver, publisher) {
       const sid = request.headers.cookie?.split(';').map(part => part.trim()).find(part => part.startsWith('afterchat_hp='))?.slice(13);
       const session = sid && sessions.get(sid);
       const authenticated = session && session.expires > Date.now();
+      if (request.method === 'GET' && url.pathname === '/oauth/start' && !authenticated) {
+        response.writeHead(303, { Location: config.baseUrl + '/' });
+        return response.end();
+      }
       if (request.method === 'POST' && url.pathname === '/api/login') {
         purge();
         const address = request.socket.remoteAddress;
@@ -79,7 +93,7 @@ export function createWeb(config, store, api, receiver, publisher) {
         }
         await api.exchange(url.searchParams.get('code'));
         void receiver.start();
-        response.writeHead(303, { Location: '/' });
+        response.writeHead(303, { Location: config.baseUrl + '/?twitch=connected' });
         return response.end();
       }
       if (!authenticated) throw unauthorized();
@@ -96,15 +110,14 @@ export function createWeb(config, store, api, receiver, publisher) {
         chat: receiver.chat ? { ...receiver.chat.status, ...store.chatSummary() } : { enabled: false },
         gameTime: receiver.gameTime?.status || { enabled: false }, lastCaptureFailure: store.get('lastCaptureFailure')
       });
-      if (request.method === 'POST' && url.pathname === '/api/oauth/start') {
-        purge();
-        // One active authorization per browser session.
-        for (const [key, entry] of oauth) if (entry.sid === sid) oauth.delete(key);
-        const state = secret();
-        oauth.set(state, { sid, expires: Date.now() + 10 * 60000 });
-        const params = new URLSearchParams({ client_id: config.clientId, redirect_uri: config.redirectUri,
-          response_type: 'code', scope: 'channel:manage:redemptions' + (config.chatEnabled ? ' user:read:chat' : ''), state, force_verify: 'true' });
-        return send(200, { url: 'https://id.twitch.tv/oauth2/authorize?' + params });
+      if ((request.method === 'GET' && url.pathname === '/oauth/start') ||
+          (request.method === 'POST' && url.pathname === '/api/oauth/start')) {
+        const target = authorizationUrl(sid);
+        if (request.method === 'GET') {
+          response.writeHead(303, { Location: target });
+          return response.end();
+        }
+        return send(200, { url: target });
       }
       if (request.method === 'GET' && url.pathname === '/api/rewards') return send(200, { rewards: await api.rewards() });
       if (request.method === 'POST' && url.pathname === '/api/rewards') {
