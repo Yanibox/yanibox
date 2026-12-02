@@ -2,12 +2,12 @@
   "startedAt": "2026-11-19T22:06:40.000Z",
   "last": {
     "category": "dudetrustme",
-    "at": 1796242311,
-    "uptime": 3926,
+    "at": 1796242491,
+    "uptime": 4106,
     "streamId": "317455285844"
   },
   "collector": "hp",
-  "heartbeatAt": "2026-12-02T20:11:51.615Z",
+  "heartbeatAt": "2026-12-02T20:14:51.624Z",
   "archives": [
     {
       "id": "2945585244",
@@ -90,13 +90,13 @@
     {
       "category": "dudetrustme",
       "start": 1796241591,
-      "end": 1796242311,
+      "end": 1796242491,
       "streamId": "317455285844"
     }
   ],
   "seconds": {
     "justchatting": 4526,
-    "dudetrustme": 720
+    "dudetrustme": 900
   },
-  "updatedAt": "2026-12-02T20:11:51.000Z"
+  "updatedAt": "2026-12-02T20:14:51.000Z"
 }
