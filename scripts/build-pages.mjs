@@ -12,7 +12,8 @@ const publicFiles = [
   'data/movies.json', 'watchtime.html', 'watchtime.mjs', 'watchtime-period.mjs', 'showcase.css', 'home.css',
   'data/cinema-wallpaper.webp', 'data/schedule.json', 'schedule.html', 'schedule.mjs',
   'schedule-data.mjs', 'schedule-admin.mjs', 'games-admin.mjs', 'showcase-owner.mjs',
-  'games.html', 'games.css', 'games.mjs', 'games-data.mjs', 'data/games.json'
+  'games.html', 'games.css', 'games.mjs', 'games-data.mjs', 'data/games.json',
+  'twitch-service-config.mjs', 'data/twitch-service.json'
 ];
 const watchtime = buildWatchtime(process.env.WATCHTIME_CACHE_URL);
 const { items } = checkData(JSON.parse(await readFile('data/movies.json', 'utf8')));
@@ -71,3 +72,4 @@ const watchtimeSnapshot = await watchtime;
 watchtimeSnapshot.days = await publishWatchtimeHistory(process.env.WATCHTIME_HISTORY_DIR, watchtimeSnapshot.periods.global);
 await writeFile('dist/data/watchtime.json', JSON.stringify(watchtimeSnapshot) + '\n');
 console.log(`Prepared Pages artifact for ${items.length} films; checked ${pending.length} titles.`);
+

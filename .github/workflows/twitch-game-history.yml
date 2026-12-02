@@ -25,18 +25,26 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - uses: actions/checkout@v5
-        with:
-          ref: twitch-game-history
-          path: .twitch-game-history
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - name: Check sampling owner
+        id: receiver
+        run: |
+          node --input-type=module -e "import fs from 'node:fs'; const p='data/twitch-service.json'; const c=fs.existsSync(p)?JSON.parse(fs.readFileSync(p,'utf8')):{}; fs.appendFileSync(process.env.GITHUB_OUTPUT, 'hp=' + (c.mode === 'server' && c.trackGames === true) + '\n');"
+      - uses: actions/checkout@v5
+        if: steps.receiver.outputs.hp != 'true'
+        with:
+          ref: twitch-game-history
+          path: .twitch-game-history
       - run: node scripts/twitch-game-history.mjs .twitch-game-history
+        if: steps.receiver.outputs.hp != 'true'
       - name: Save game time
+        if: steps.receiver.outputs.hp != 'true'
         working-directory: .twitch-game-history
         run: |
           git add -- twitch-games.json
           if git diff --cached --quiet; then exit 0; fi
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Sample Yanibox Twitch categories'
           git push origin HEAD:twitch-game-history
+

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Afterchat · домашний сервер</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js?v=server-oauth" defer></script>
+</head>
+<body>
+<main>
+  <header><a href="https://yanibox.github.io/yanibox/admin.html" target="_blank" rel="noopener noreferrer">Админка сайта ↗</a><h1>Домашний сервер HP</h1><p>Заказы Twitch принимаются здесь. Браузер и основной компьютер можно закрыть.</p></header>
+  <section id="login" class="panel">
+    <h2>Вход владельца</h2>
+    <form id="login-form"><label>Ключ панели HP<input id="token" type="password" autocomplete="current-password" required></label><button type="submit">Войти</button></form>
+    <p>Ключ ADMIN_TOKEN задан при установке сервиса на HP.</p>
+  </section>
+  <div id="workspace" hidden>
+    <section class="panel">
+      <div class="row"><h2>Состояние</h2><button id="logout" type="button">Выйти из панели</button></div>
+      <dl id="status"></dl>
+      <p id="problem" role="status"></p>
+      <p>Выход из панели не отключает приём заказов. Время показано по Москве.</p>
+    </section>
+    <section class="panel">
+      <h2>1. Подключить Twitch</h2>
+      <p>В консоли приложения Twitch добавь этот адрес возврата:</p><code id="redirect"></code>
+      <p>Входи аккаунтом владельца канала. Разрешение на управление наградами позволяет создавать награды с восстановлением заказов. При включённой обработке чата запрашивается и его чтение для счётчика смайлов и привязки профилей. Сервис сам не выполняет и не отменяет заказы в Twitch.</p>
+      <a id="connect" class="button" href="/oauth/start">Подключить Twitch на HP</a>
+    </section>
+    <section class="panel">
+      <h2>2. Выбрать награды для фильмов</h2>
+      <p>События остальных наград не добавляются в каталог.</p>
+      <form id="rewards-form"><fieldset id="rewards"><legend>Награды</legend></fieldset><button type="submit">Сохранить выбор</button></form>
+      <button id="reload-rewards" type="button">Обновить список</button>
+      <p>Для старых наград, созданных вручную или другим приложением, доступны новые события. Восстановление пропусков работает для наград этого приложения, пока заказы остаются невыполненными в Twitch. Восстановленные старые заказы тоже попадут в каталог.</p>
+      <details><summary>Создать награду с восстановлением заказов</summary>
+        <p>Будет создана новая награда. Существующие награды останутся без изменений.</p>
+        <form id="create-reward"><label>Название<input name="title" maxlength="45" required></label><label>Цена в баллах<input name="cost" type="number" min="1" max="1000000000" step="1" required></label><button type="submit">Создать и включить приём</button></form>
+      </details>
+    </section>
+    <section class="panel">
+      <h2>3. Переключить сайт на HP</h2>
+      <p>Сначала дождись состояния «Слушает» и успешной публикации. Затем переключи сайт: после обновления сайта админка перестанет слушать Twitch в браузере. Для уже открытой старой вкладки админки сделай перезагрузку.</p>
+      <button id="activate" type="button">Перевести сайт на HP</button>
+      <button id="recover" type="button">Проверить пропущенные заказы</button>
+    </section>
+    <section class="panel"><h2>Последние заказы</h2><ul id="orders"></ul></section>
+  </div>
+  <p id="message" role="status" aria-live="polite"></p>
+</main>
+</body>
+</html>
