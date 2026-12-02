@@ -1,8 +1,13 @@
 {
   "startedAt": "2026-11-19T22:06:40.000Z",
-  "last": null,
+  "last": {
+    "category": "justchatting",
+    "at": 1796237065,
+    "uptime": 134,
+    "streamId": "317398490838"
+  },
   "collector": "hp",
-  "heartbeatAt": "2026-12-02T18:41:25.570Z",
+  "heartbeatAt": "2026-12-02T18:44:25.584Z",
   "archives": [
     {
       "id": "2945585244",
@@ -56,8 +61,24 @@
   ],
   "archivesCheckedAt": "2026-12-02T14:47:25.640Z",
   "version": 2,
-  "categories": {},
+  "categories": {
+    "justchatting": {
+      "name": "Just Chatting",
+      "id": "509658",
+      "poster": "https://static-cdn.jtvnw.net/ttv-boxart/509658-285x380.jpg"
+    }
+  },
   "legacySeconds": {},
-  "segments": [],
-  "seconds": {}
+  "segments": [
+    {
+      "category": "justchatting",
+      "start": 1796237005,
+      "end": 1796237065,
+      "streamId": "317398490838"
+    }
+  ],
+  "seconds": {
+    "justchatting": 60
+  },
+  "updatedAt": "2026-12-02T18:44:25.000Z"
 }
