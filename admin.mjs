@@ -7,6 +7,11 @@ import { findMovieInfo, loadMovieInfo, movieDetails, movieKey, runtimeLabel } fr
 import { beginLogin, finishLogin, getRewards, listen, redirectUri, validate } from './twitch.mjs';
 import { gamesAdmin } from './games-admin.mjs';
 import { scheduleAdmin } from './schedule-admin.mjs';
+import { loadReceiverConfig } from './twitch-service-config.mjs';
+
+let receiverConfig;
+try { receiverConfig = await loadReceiverConfig(); }
+catch (error) { receiverConfig = { mode: 'unavailable', error: error.message }; }
 
 const byId = id => document.getElementById(id);
 const form = byId('editor');
@@ -535,6 +540,7 @@ function rememberedRewardIds(userId) {
 }
 
 async function connect(credentials) {
+  if (receiverConfig.mode !== 'browser') return;
   const version = ++twitchGeneration;
   byId('twitch-stop').hidden = false;
   twitchStatus('Подключение', 'Проверяем доступ к наградам.');
@@ -582,6 +588,7 @@ byId('copy-redirect').addEventListener('click', async () => {
   } catch { say('twitch-message', 'Выдели и скопируй адрес рядом с кнопкой.'); }
 });
 byId('twitch-login').addEventListener('click', () => {
+  if (receiverConfig.mode !== 'browser') return;
   try {
     const value = client.value.trim();
     localStorage.setItem(namespace + ':client', value);
@@ -626,7 +633,8 @@ byId('login-form').addEventListener('submit', async event => {
     }).catch(() => {});
     const twitchCredentials = twitchCallback || JSON.parse(sessionStorage.getItem(namespace + ':twitch') || 'null');
     twitchCallback = undefined;
-    if (twitchCredentials) await connect(twitchCredentials);
+    if (receiverConfig.mode === 'browser' && twitchCredentials) await connect(twitchCredentials);
+    renderReceiverMode();
   } catch (error) {
     say(githubToken ? 'twitch-message' : 'login-message', errorText(error));
   } finally { button.disabled = false; }
@@ -653,3 +661,50 @@ byId('logout').addEventListener('click', () => {
   say('login-message', 'Ты вышел из панели.');
   token.focus();
 });
+
+function renderReceiverMode() {
+  const server = receiverConfig.mode === 'server';
+  byId('twitch-browser-settings').hidden = receiverConfig.mode !== 'browser';
+  byId('hp-receiver').hidden = receiverConfig.mode === 'browser';
+  const link = byId('hp-dashboard');
+  link.hidden = !server;
+  if (server) link.href = receiverConfig.dashboardUrl;
+  else link.removeAttribute('href');
+  say('hp-receiver-message', server
+    ? 'Заказы принимает домашний сервер HP. Эту вкладку можно закрыть. Состояние соединения и ошибки доступны в панели HP через Tailscale.'
+    : receiverConfig.error);
+  if (receiverConfig.mode !== 'browser') {
+    if (auth || stopSocket) disconnect();
+    twitchStatus(server ? 'Приём на HP' : 'Режим не проверен', '');
+  }
+}
+
+let refreshingPublished = false;
+async function refreshPublishedOrders() {
+  if (refreshingPublished || document.hidden) return;
+  refreshingPublished = true;
+  try {
+    receiverConfig = await loadReceiverConfig();
+    renderReceiverMode();
+    if (!githubToken || busy || savingEditor || !state) return;
+    const credential = githubToken;
+    const { data: latest } = await readGithub(repo, credential);
+    await lock('draft', () => {
+      if (githubToken !== credential || busy || savingEditor) return;
+      readLocal();
+      if (state.revision === latest.revision) return;
+      if (!dirty) saveLocal(latest, false);
+      else if (baseData) {
+        const merged = mergeCatalog(baseData, state, latest);
+        saveLocal(merged, JSON.stringify(merged) !== JSON.stringify(latest), uploads, latest);
+      }
+      knownPublished = latest;
+    });
+  } catch (error) {
+    if (githubToken) say('publish-message', 'Автообновление: ' + errorText(error));
+  } finally { refreshingPublished = false; }
+}
+renderReceiverMode();
+setInterval(() => { void refreshPublishedOrders(); }, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) void refreshPublishedOrders(); });
+

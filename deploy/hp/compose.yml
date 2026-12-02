@@ -1,0 +1,33 @@
+services:
+  twitch:
+    build:
+      context: ../..
+      dockerfile: services/twitch/Dockerfile
+    restart: unless-stopped
+    init: true
+    env_file: .env
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3780
+      DATA_DIR: /data
+    ports:
+      - "127.0.0.1:3780:3780"
+    volumes:
+      - twitch-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    cpus: 0.5
+    stop_grace_period: 40s
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"
+volumes:
+  twitch-data:

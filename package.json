@@ -1,5 +1,10 @@
 {
+  "scripts": {
+    "test:hp": "node --test services/twitch/tests/*.test.mjs",
+    "start:hp": "node --env-file=deploy/hp/.env services/twitch/main.mjs"
+  },
   "dependencies": {
     "@simplewebauthn/browser": "14.0.0"
   }
 }
+

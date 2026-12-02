@@ -1,0 +1,52 @@
+name: Check HP Twitch service
+
+on:
+  push:
+    branches: [main, 'feat/hp-twitch-service']
+    paths: ['services/twitch/**', 'deploy/hp/**', 'core.mjs', 'admin.mjs', 'admin.html', 'twitch-service-config.mjs', 'scripts/build-pages.mjs', '.github/workflows/hp-twitch.yml']
+  pull_request:
+    paths: ['services/twitch/**', 'deploy/hp/**', 'core.mjs', 'admin.mjs', 'admin.html', 'twitch-service-config.mjs', 'scripts/build-pages.mjs', '.github/workflows/hp-twitch.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test services/twitch/tests/*.test.mjs
+      - name: Check JavaScript syntax
+        run: |
+          find services/twitch -type f \( -name '*.mjs' -o -name '*.js' \) -exec node --check {} \;
+          node --check admin.mjs
+      - name: Validate container and configuration
+        run: |
+          cp deploy/hp/.env.example deploy/hp/.env
+          docker compose -f deploy/hp/compose.yml config --quiet
+          docker build -f services/twitch/Dockerfile -t afterchat-hp:test .
+      - name: Smoke test container without external credentials
+        run: |
+          docker run -d --name afterchat-hp-test --network none -v /data \
+            --read-only --tmpfs /tmp:size=16m \
+            --cap-drop ALL --security-opt no-new-privileges \
+            -e SERVICE_BASE_URL=http://localhost:3780 \
+            -e ADMIN_TOKEN=01234567890123456789012345678901 \
+            -e TWITCH_CLIENT_ID=test -e TWITCH_CLIENT_SECRET=test \
+            -e TWITCH_BROADCASTER_ID=123 -e GITHUB_TOKEN=test afterchat-hp:test
+          for n in 1 2 3 4 5; do
+            if docker exec afterchat-hp-test node -e "fetch('http://127.0.0.1:3780/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"; then break; fi
+            sleep 1
+          done
+          docker exec afterchat-hp-test node -e "fetch('http://127.0.0.1:3780/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+          docker stop -t 10 afterchat-hp-test
+          test "$(docker inspect --format='{{.State.ExitCode}}' afterchat-hp-test)" = 0
+      - if: always()
+        run: docker rm -fv afterchat-hp-test || true

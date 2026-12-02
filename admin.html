@@ -8,7 +8,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; connect-src 'self' https://www.wikidata.org https://api.github.com https://api.twitch.tv https://id.twitch.tv wss://eventsub.wss.twitch.tv; base-uri 'none'; form-action 'none'">
   <title>Панель стримера · Afterchat</title>
   <link rel="stylesheet" href="style.css?v=planning">
-  <script type="module" src="admin.mjs?v=games"></script>
+  <script type="module" src="admin.mjs?v=hp-receiver"></script>
 </head>
 <body>
   <header class="top"><div class="wrap top-inner">
@@ -41,6 +41,11 @@
     <div class="setup">
       <section class="panel" aria-labelledby="twitch-title">
         <div class="panel-head"><h2 id="twitch-title">Twitch</h2><span class="pill" id="twitch-state" role="status">Отключён</span></div>
+        <div id="hp-receiver" hidden>
+          <p id="hp-receiver-message" class="muted"></p>
+          <a id="hp-dashboard" class="nav-link" target="_blank" rel="noopener noreferrer" hidden>Открыть панель HP →</a>
+        </div>
+        <div id="twitch-browser-settings">
         <p class="muted">Отметь награды с полем для названия фильма и держи панель открытой во время стрима.</p>
         <label>Client ID приложения<input id="client" autocomplete="off" spellcheck="false"></label>
         <p class="hint">Адрес возврата для консоли Twitch</p>
@@ -51,6 +56,7 @@
           <div id="reward-options"><p class="hint">Подключи Twitch.</p></div>
         </fieldset>
         <p id="twitch-message" class="hint" role="status"></p>
+        </div>
       </section>
       <section class="panel" aria-labelledby="github-title">
         <div class="panel-head"><h2 id="github-title">Публикация</h2><span class="pill" id="github-state" role="status">Черновик</span></div>
@@ -155,3 +161,4 @@
   </main>
 </body>
 </html>
+
