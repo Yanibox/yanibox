@@ -2,13 +2,27 @@
   "startedAt": "2026-11-19T22:06:40.000Z",
   "last": {
     "category": "dudetrustme",
-    "at": 1796244291,
-    "uptime": 5906,
+    "at": 1796244471,
+    "uptime": 6086,
     "streamId": "317455285844"
   },
   "collector": "hp",
-  "heartbeatAt": "2026-12-02T20:44:51.678Z",
+  "heartbeatAt": "2026-12-02T20:47:51.674Z",
   "archives": [
+    {
+      "id": "2947307689",
+      "title": "🦕 ТАМ ЧЕТ С @agent_kycb и @basila #106 | !тг !tts",
+      "startedAt": "2026-12-02T19:06:30Z",
+      "duration": "1h41m21s",
+      "streamId": "317455285844"
+    },
+    {
+      "id": "2947286131",
+      "title": "🦕 ТАМ ЧЕТ С @agent_kycb и @basila #106 | !тг !tts",
+      "startedAt": "2026-12-02T18:42:18Z",
+      "duration": "22m50s",
+      "streamId": "317398490838"
+    },
     {
       "id": "2945585244",
       "title": "🦕 ТАМ ЧЕТ С @agent_kycb #106 | !тг !tts",
@@ -59,7 +73,7 @@
       "streamId": "317275352661"
     }
   ],
-  "archivesCheckedAt": "2026-12-02T14:47:25.640Z",
+  "archivesCheckedAt": "2026-12-02T20:47:52.049Z",
   "version": 2,
   "categories": {
     "justchatting": {
@@ -90,13 +104,13 @@
     {
       "category": "dudetrustme",
       "start": 1796241591,
-      "end": 1796244291,
+      "end": 1796244471,
       "streamId": "317455285844"
     }
   ],
   "seconds": {
     "justchatting": 4526,
-    "dudetrustme": 2700
+    "dudetrustme": 2880
   },
-  "updatedAt": "2026-12-02T20:44:51.000Z"
+  "updatedAt": "2026-12-02T20:47:51.000Z"
 }
