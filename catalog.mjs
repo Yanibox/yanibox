@@ -1,7 +1,7 @@
 import { categories, element, loadCatalog, orderDateLabel, statuses, viewingDateLabel } from './core.mjs';
 import { filmRatings } from './film-ratings.mjs?v=compact';
 import { loadMovieInfo, movieDetails, runtimeLabel } from './movie-info.mjs?v=hours';
-import { ownerTools } from './showcase-owner.mjs';
+import { ownerTools } from './showcase-owner.mjs?v=owner-editor';
 
 const byId = id => document.getElementById(id);
 const [search, category, status, viewer, sort, summary, message, cards] =
@@ -18,10 +18,13 @@ let items = [];
 let records = {};
 let revision;
 let refreshing = false;
+let catalogGeneration = 0;
+let recentOwnerRevision, ownerPublicationUntil = 0;
 const ratings = filmRatings(render);
-const owner = ownerTools(render, updated => {
-  items = items.map(item => item.id === updated.id ? updated : item);
-  render();
+const owner = ownerTools(render, (catalog, mutation) => {
+  catalogGeneration++;
+  if (mutation) { recentOwnerRevision = catalog.revision; ownerPublicationUntil = Date.now() + 180000; }
+  setCatalog(catalog);
 });
 const cardSize = byId('card-size');
 const cardSizeKey = 'yanibox-card-size';
@@ -159,21 +162,16 @@ function updateOptions(select, placeholder, options) {
 }
 
 async function refresh() {
-  if (refreshing) return;
+  if (refreshing || owner.busy) return;
   refreshing = true;
+  const generation = catalogGeneration, ownerMode = owner.active;
   try {
     const info = loadMovieInfo().catch(() => null);
     try {
-      const catalog = await loadCatalog();
-      if (revision !== catalog.revision) {
-        items = catalog.items;
-        revision = catalog.revision;
-        updateOptions(category, 'Все категории', categories(items).map(value => new Option(value, value)));
-        const viewers = new Map(items.map(viewerName).filter(Boolean).map(name => [lower(name), name]));
-        const names = [...viewers.values()].sort((a, b) => a.localeCompare(b, 'ru'));
-        updateOptions(viewer, 'Все зрители', names.map(name => new Option(name, lower(name))));
-        render();
-      }
+      const catalog = ownerMode ? await owner.readCatalog() : await loadCatalog();
+      const stalePublication = !ownerMode && recentOwnerRevision && catalog?.revision !== recentOwnerRevision && Date.now() < ownerPublicationUntil;
+      if (catalog && !owner.busy && generation === catalogGeneration && ownerMode === owner.active &&
+          !stalePublication && revision !== catalog.revision) setCatalog(catalog);
     } catch (error) {
       if (revision === undefined) message.textContent = error.message;
     }
@@ -185,6 +183,18 @@ async function refresh() {
   } finally { refreshing = false; }
 }
 
+function setCatalog(catalog) {
+  items = catalog.items;
+  revision = catalog.revision;
+  updateOptions(category, 'Все категории', categories(items).map(value => new Option(value, value)));
+  const viewers = new Map(items.map(viewerName).filter(Boolean).map(name => [lower(name), name]));
+  const names = [...viewers.values()].sort((a, b) => a.localeCompare(b, 'ru'));
+  updateOptions(viewer, 'Все зрители', names.map(name => new Option(name, lower(name))));
+  byId('owner-categories').replaceChildren(...categories(items).map(value => new Option(value, value)));
+  render();
+}
+
 await refresh();
 window.setInterval(() => { if (!document.hidden) void refresh(); }, 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) void refresh(); });
+

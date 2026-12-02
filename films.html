@@ -6,8 +6,8 @@
   <meta name="referrer" content="no-referrer">
   <title>Заказы зрителей · Afterchat</title>
   <link rel="stylesheet" href="style.css?v=planning">
-  <link rel="stylesheet" href="showcase.css?v=compact">
-  <script type="module" src="catalog.mjs?v=compact"></script>
+  <link rel="stylesheet" href="showcase.css?v=owner-editor">
+  <script type="module" src="catalog.mjs?v=owner-editor"></script>
 </head>
 <body class="showcase">
   <header class="top"><div class="wrap top-inner">
@@ -52,6 +52,7 @@
       </div>
       <div class="catalog-view">
         <button type="button" id="owner-toggle" class="quiet-button">Режим владельца</button>
+        <button type="button" id="owner-add" class="primary" hidden>+ Добавить фильм</button>
         <label for="card-size">Размер карточек</label>
         <select id="card-size">
           <option value="compact" selected>Компактные</option>
@@ -59,6 +60,8 @@
           <option value="large">Крупные</option>
         </select>
       </div>
+      <p id="owner-controls-hint" class="hint" hidden>Управление фильмами включено. «Посмотрели» сохраняет сегодняшнюю дату по Москве. Все действия публикуются на сайте.</p>
+      <p id="owner-feedback" class="hint owner-feedback" role="status" aria-live="polite"></p>
       <p id="catalog-message" class="muted" role="status">Загружаем список…</p>
       <div id="cards" class="cards"></div>
     </section>
@@ -71,22 +74,35 @@
       <p class="hint" id="vote-message" role="status"></p>
     </form>
   </dialog>
-  <dialog id="owner-dialog" class="panel action-dialog" aria-labelledby="owner-title">
+  <dialog id="owner-dialog" class="panel action-dialog owner-dialog" aria-labelledby="owner-title">
     <h2 id="owner-title">Режим владельца</h2>
     <form id="owner-login">
       <label>Токен GitHub<input name="credential" type="password" autocomplete="off" required></label>
-      <div class="form-line"><button type="submit" class="primary">Войти</button><button type="submit" formmethod="dialog" formnovalidate>Закрыть</button></div>
+      <p class="hint">Введи токен владельца GitHub с правом Contents: Read and write для Yanibox/yanibox. Он используется только в этой вкладке.</p>
+      <div class="form-line"><button type="submit" class="primary">Войти</button><button id="owner-login-close" type="button">Закрыть</button></div>
     </form>
     <form id="owner-editor" hidden>
+      <label class="owner-wide">Название<input name="title" maxlength="140" required></label>
+      <label>Зритель<input name="viewer" maxlength="60" autocomplete="off"></label>
+      <label>Источник<input name="source" maxlength="110"></label>
       <label>Статус<select name="status"></select></label>
+      <label>Дата заказа<input name="orderedOn" type="date" min="1000-01-01" max="9999-12-31"></label>
       <div id="owner-plan" class="owner-plan" hidden>
         <label>Дата показа<input name="plannedOn" type="date" min="1000-01-01" max="9999-12-31"></label>
         <label>Время показа (МСК)<input name="plannedTime" type="time"></label>
       </div>
+      <label id="owner-watched" hidden>Дата просмотра<input name="watchedOn" type="date" min="1000-01-01" max="9999-12-31"></label>
       <label>Оценка стримера<input name="rating" type="number" min="0" max="10" step="0.1"></label>
-      <div class="form-line"><button type="submit" class="primary">Опубликовать</button><button type="submit" formmethod="dialog" formnovalidate>Закрыть</button></div>
+      <label>Категория<input name="category" maxlength="40" list="owner-categories"><datalist id="owner-categories"></datalist></label>
+      <label>Длительность, мин<input name="runtime" type="number" min="1" max="1440" step="1" placeholder="Автоматически по названию"></label>
+      <label class="owner-wide">Постер<input name="poster" maxlength="1000" placeholder="https://… или путь уже загруженного постера"></label>
+      <label class="owner-wide">Заметка<input name="note" maxlength="240"></label>
+      <p class="hint owner-wide" id="owner-reward"></p>
+      <p class="hint owner-wide">Если постер и длительность не указаны, витрина подберёт их по названию при публикации. Для точного поиска добавь год выпуска.</p>
+      <div class="form-line owner-wide"><button type="submit" class="primary">Сохранить и опубликовать</button><button id="owner-close" type="button">Закрыть</button><button id="owner-delete" class="owner-danger" type="button">Удалить фильм</button></div>
     </form>
     <p class="hint" id="owner-message" role="status"></p>
   </dialog>
 </body>
 </html>
+

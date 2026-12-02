@@ -1,0 +1,25 @@
+name: Check showcase owner controls
+
+on:
+  pull_request:
+    paths:
+      - '*.mjs'
+      - 'films.html'
+      - 'showcase.css'
+      - 'tests/**'
+      - 'scripts/build-pages.mjs'
+      - '.github/workflows/showcase-owner.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test tests/showcase-owner.test.mjs
+      - run: node --check showcase-owner.mjs && node --check catalog.mjs && node --check scripts/build-pages.mjs
