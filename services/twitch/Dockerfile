@@ -4,6 +4,7 @@ WORKDIR /app
 RUN mkdir /data && chown node:node /data
 COPY core.mjs ./core.mjs
 COPY games-data.mjs ./games-data.mjs
+COPY game-history-data.mjs ./game-history-data.mjs
 COPY scripts/twitch-game-history.mjs ./scripts/twitch-game-history.mjs
 COPY services/twitch ./services/twitch
 USER node

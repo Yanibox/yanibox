@@ -5,12 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="Игры на стримах Yanibox, планы, время прохождения и статистика Twitch.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https:; connect-src 'self'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https:; connect-src 'self' https://raw.githubusercontent.com; base-uri 'none'">
   <title>Игры · Afterchat</title>
   <link rel="stylesheet" href="style.css?v=planning">
   <link rel="stylesheet" href="showcase.css?v=compact">
-  <link rel="stylesheet" href="games.css">
-  <script type="module" src="games.mjs"></script>
+  <link rel="stylesheet" href="games.css?v=history">
+  <script type="module" src="games.mjs?v=history"></script>
+  <script type="module" src="game-plans.mjs?v=history"></script>
 </head>
 <body class="showcase">
   <header class="top"><div class="wrap top-inner">
@@ -26,28 +27,54 @@
       <a href="watchtime.html">Время просмотра</a>
       <a href="profile.html">Профиль</a>
     </nav>
-    <section class="library game-library" aria-labelledby="games-title">
+    <div class="game-tabs" aria-label="Игры и планы">
+      <button id="history-tab" aria-pressed="true">История стримов</button>
+      <button id="plans-tab" aria-pressed="false">Планы</button>
+    </div>
+    <section id="game-history" class="library game-library" aria-labelledby="games-title">
       <header class="library-header games-header">
-        <div><h1 id="games-title">Игры <em>на стриме</em></h1><p>Во что играем, что прошли и что дальше.</p></div>
+        <div><h1 id="games-title">Игры <em>на стриме</em></h1><p>Все игры и категории Twitch. Время и даты — по Москве.</p></div>
         <p id="games-summary" class="muted" aria-live="polite"></p>
       </header>
+      <div class="game-filters history-filters">
+        <label>Поиск игры или категории<input id="games-search" type="search" placeholder="Название игры или категории"></label>
+        <label>Сортировка<select id="games-sort"><option value="recent">Недавние</option><option value="time">Больше времени</option><option value="days">Больше игровых дней</option><option value="title">По названию</option></select></label>
+        <label>С даты<input id="games-from" type="date"></label>
+        <label>По дату<input id="games-to" type="date"></label>
+      </div>
+      <p id="games-updated" class="hint"></p>
+      <p id="games-message" class="muted" role="status">Загружаем историю…</p>
+      <ul id="games-cards" class="game-grid"></ul>
+      <p class="hint">Время на стримах измеряется по наблюдениям Twitch. Границы смены категории приблизительные, с шагом около минуты на HP; перерывы в сборе не засчитываются. «Сюжет» — среднее прохождение по HowLongToBeat, а не время стрима.</p>
+      <section id="archives-section" hidden><h2>Недавние записи Twitch</h2><p class="hint">Даты и длительность сохранившихся эфиров. До начала наблюдений время по отдельным играм не восстановлено.</p><ul id="game-archives"></ul></section>
+    </section>
+    <section id="game-plans" class="library game-library" aria-labelledby="plans-title" hidden>
+      <header class="library-header games-header">
+        <div><h1 id="plans-title">Игровые <em>планы</em></h1><p>Весь прежний список игр: планы, прохождения и среднее время сюжета.</p></div>
+        <p id="plans-summary" class="muted" aria-live="polite"></p>
+      </header>
       <div class="game-filters">
-        <label class="visually-hidden" for="games-search">Найти игру</label>
-        <input id="games-search" type="search" placeholder="Найти игру">
-        <label class="visually-hidden" for="games-status">Статус игры</label>
-        <select id="games-status"><option value="">Все статусы</option></select>
-        <label class="visually-hidden" for="games-sort">Сортировка</label>
-        <select id="games-sort">
+        <label class="visually-hidden" for="plans-search">Найти игру в планах</label>
+        <input id="plans-search" type="search" placeholder="Найти игру в планах">
+        <label class="visually-hidden" for="plans-status">Статус игры</label>
+        <select id="plans-status"><option value="">Все статусы</option></select>
+        <label class="visually-hidden" for="plans-sort">Сортировка планов</label>
+        <select id="plans-sort">
           <option value="list">По списку</option>
           <option value="stream">По времени на Twitch</option>
           <option value="average">По длительности сюжета</option>
           <option value="title">По названию</option>
         </select>
       </div>
-      <p id="games-message" class="muted" role="status">Загружаем игры…</p>
-      <ul id="games-cards" class="game-grid"></ul>
-      <p id="games-sources" class="hint" hidden>«Сюжет» — среднее время по HowLongToBeat. «Yanibox» — время прохождения, отмеченное стримером. Twitch показывает время в категории по наблюдениям, начатым <time></time>.</p>
+      <p id="plans-message" class="muted" role="status">Загружаем игры…</p>
+      <ul id="plans-cards" class="game-grid"></ul>
+      <p id="plans-sources" class="hint" hidden>«Сюжет» — среднее время по HowLongToBeat. «Yanibox» — время прохождения, отмеченное стримером. Twitch показывает время в категории по наблюдениям, начатым <time></time>.</p>
     </section>
   </main>
+  <dialog id="game-detail" aria-labelledby="game-detail-title">
+    <div class="game-dialog-header"><h2 id="game-detail-title"></h2><button id="game-detail-close" type="button">Закрыть</button></div>
+    <div id="game-detail-summary"></div><p class="hint">Все интервалы и даты по Москве.</p><div id="game-days"></div>
+  </dialog>
 </body>
 </html>
+

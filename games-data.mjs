@@ -29,8 +29,10 @@ export function checkGames(data) {
 
 export function gameDuration(minutes) {
   if (!Number.isFinite(minutes) || minutes < 0) return '—';
+  if (minutes === 0) return '0 мин';
   if (minutes < 1) return 'меньше 1 мин';
   const hours = Math.floor(minutes / 60);
   const rest = Math.floor(minutes % 60);
   return [hours && `${hours} ч`, rest && `${rest} мин`].filter(Boolean).join(' ');
 }
+

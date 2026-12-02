@@ -5,6 +5,7 @@ import { buildWatchtime } from './watchtime.mjs';
 import { publishWatchtimeHistory } from './watchtime-history.mjs';
 import { checkGames } from '../games-data.mjs';
 import { readGameHistory } from './twitch-game-history.mjs';
+import { buildGameMetadata } from './game-metadata.mjs';
 
 const publicFiles = [
   '.nojekyll', 'index.html', 'films.html', 'profile.html', 'admin.html', 'style.css', 'core.mjs',
@@ -12,13 +13,13 @@ const publicFiles = [
   'data/movies.json', 'watchtime.html', 'watchtime.mjs', 'watchtime-period.mjs', 'showcase.css', 'home.css',
   'data/cinema-wallpaper.webp', 'data/schedule.json', 'schedule.html', 'schedule.mjs',
   'schedule-data.mjs', 'schedule-admin.mjs', 'games-admin.mjs', 'showcase-owner.mjs',
-  'games.html', 'games.css', 'games.mjs', 'games-data.mjs', 'data/games.json',
+  'games.html', 'games.css', 'games.mjs', 'games-data.mjs', 'game-history-data.mjs', 'game-plans.mjs', 'data/games.json',
   'twitch-service-config.mjs', 'data/twitch-service.json', 'showcase-owner-data.mjs'
 ];
 const watchtime = buildWatchtime(process.env.WATCHTIME_CACHE_URL);
 const { items } = checkData(JSON.parse(await readFile('data/movies.json', 'utf8')));
-checkGames(JSON.parse(await readFile('data/games.json', 'utf8')));
-const { seconds = {}, startedAt, updatedAt } = await readGameHistory(process.env.TWITCH_GAME_HISTORY_DIR);
+const gamePlans = checkGames(JSON.parse(await readFile('data/games.json', 'utf8')));
+const gameHistory = await readGameHistory(process.env.TWITCH_GAME_HISTORY_DIR);
 const posters = [...new Set(items.map(item => item.poster).filter(uploadedPoster))];
 const previous = {};
 const cacheUrl = process.env.MOVIE_CATALOG_CACHE_URL;
@@ -67,7 +68,10 @@ if (ratingsUrl || ratingsKey) {
   await writeFile('dist/data/rating-config.json', 'null\n');
 }
 await copyFile('node_modules/@simplewebauthn/browser/dist/bundle/index.umd.min.js', 'dist/webauthn.js');
-await writeFile('dist/data/twitch-games.json', JSON.stringify({ seconds, startedAt, updatedAt }) + '\n');
+await writeFile('dist/data/twitch-games.json', JSON.stringify(gameHistory) + '\n');
+const gameMetadata = await buildGameMetadata(gameHistory, gamePlans,
+  process.env.MOVIE_CATALOG_CACHE_URL?.replace(/movie-info\.json$/, 'game-metadata.json'));
+await writeFile('dist/data/game-metadata.json', JSON.stringify(gameMetadata) + '\n');
 const watchtimeSnapshot = await watchtime;
 watchtimeSnapshot.days = await publishWatchtimeHistory(process.env.WATCHTIME_HISTORY_DIR, watchtimeSnapshot.periods.global);
 await writeFile('dist/data/watchtime.json', JSON.stringify(watchtimeSnapshot) + '\n');

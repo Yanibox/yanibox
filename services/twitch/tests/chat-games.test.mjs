@@ -66,7 +66,7 @@ test('chat-enabled OAuth requires scope and subscribes using broadcaster identit
   assert.equal(chat.condition.user_id, cfg.broadcasterId);
 });
 
-test('HP game tracking stays idle before activation, then preserves existing history', async t => {
+test('HP game tracking works without film activation and preserves existing history', async t => {
   const { store } = fixture(t); store.set('oauth', { access_token: 'token' });
   const cfg = { ...config(), trackGames: true, gameHistoryBranch: 'twitch-game-history' };
   const now = Math.floor(Date.now() / 1000);
@@ -81,10 +81,9 @@ test('HP game tracking stays idle before activation, then preserves existing his
       history = data; writes++;
     }
   };
-  const api = { helix: async () => { streamReads++; return { data: [{ game_name: 'Dune', started_at: new Date((now - 600) * 1000).toISOString() }] }; } };
+  const api = { helix: async path => { if (path.startsWith('videos?')) return { data: [] }; streamReads++; return { data: [{ game_name: 'Dune', started_at: new Date((now - 600) * 1000).toISOString() }] }; } };
   const games = new GameTime(cfg, store, api, publisher);
-  await games.tick(); assert.equal(streamReads, 0);
-  active = true; await games.tick();
+  await games.tick(); assert.equal(streamReads, 1);
   assert.equal(writes, 1); assert.equal(history.seconds.dune, 180); assert.equal(history.seconds.other, 300);
   await games.tick(); assert.equal(writes, 1);
 });
@@ -101,21 +100,21 @@ test('game history CAS failure retains sample for retry, no extra time after lon
   assert.equal(games.status.state, 'error');
 });
 
-test('game tracking clears old 404 when configuration becomes available in browser mode', async t => {
+test('game tracking recovers when the history branch becomes available', async t => {
   const { store } = fixture(t); store.set('oauth', { access_token: 'token' });
   let published = false;
   const games = new GameTime({ ...config(), trackGames: true }, store, {
-    helix: async () => { throw new Error('Must not sample before handover'); }
+    helix: async () => ({ data: [] })
   }, {
     read: async () => {
       if (!published) throw new Error('GitHub: HTTP 404.');
-      return { data: { mode: 'browser' } };
-    }
+      return { data: {} };
+    }, write: async () => {}
   });
   await games.tick(); assert.equal(games.status.state, 'error');
   published = true;
   await games.tick();
-  assert.equal(games.status.state, 'standby');
+  assert.equal(games.status.state, 'sampling');
   assert.equal(games.status.error, '');
 });
 
