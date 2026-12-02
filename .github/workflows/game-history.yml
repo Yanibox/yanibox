@@ -1,0 +1,16 @@
+name: Check game history
+on:
+  pull_request:
+    paths: ['game*.mjs', 'games.html', 'games.css', 'scripts/game-metadata.mjs', 'scripts/twitch-game-history.mjs', 'tests/game*.mjs', '.github/workflows/game-history.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test tests/game-history.test.mjs
+      - run: node --check games.mjs && node --check game-plans.mjs && node --check scripts/build-pages.mjs
