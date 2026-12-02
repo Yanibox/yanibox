@@ -15,7 +15,14 @@
 .game-dialog-header h2 { margin: 0; }
 .game-day { border-top: 1px solid #ddbcff40; margin-top: 18px; padding-top: 12px; }
 .game-day h3, .game-day p { margin: 6px 0; }
-#game-archives { display: grid; gap: 10px; padding-left: 20px; }
+#game-archives { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 16px; padding: 0; list-style: none; }
+.archive-card > a.archive-open { padding: 0; color: inherit; text-decoration: none; }
+.archive-cover { height: auto; aspect-ratio: 16 / 9; }
+.archive-cover img { object-fit: cover; transition: transform .2s ease; }
+.archive-open:hover img { transform: scale(1.035); }
+.archive-cover .archive-duration { position: absolute; bottom: 8px; right: 8px; background: #100b18dd; padding: 4px 8px; border-radius: 6px; color: #fff; font: 700 .78rem system-ui; }
+.archive-date { color: #ddbcff; font-size: .78rem; margin: 0 0 8px; }
+.archive-card h3 { font: 700 1rem/1.4 system-ui; margin: 0 0 12px; }
 @media (max-width: 720px) { .game-filters.history-filters { grid-template-columns: 1fr 1fr; } }
 .games-header {
   background: radial-gradient(ellipse at 100% 0%, #5a39a875, transparent 75%), #231522ed;

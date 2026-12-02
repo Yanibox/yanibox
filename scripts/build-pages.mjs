@@ -6,6 +6,7 @@ import { publishWatchtimeHistory } from './watchtime-history.mjs';
 import { checkGames } from '../games-data.mjs';
 import { readGameHistory } from './twitch-game-history.mjs';
 import { buildGameMetadata } from './game-metadata.mjs';
+import { buildVodArt } from './twitch-vod-art.mjs';
 
 const publicFiles = [
   '.nojekyll', 'index.html', 'films.html', 'profile.html', 'admin.html', 'style.css', 'core.mjs',
@@ -72,6 +73,9 @@ await writeFile('dist/data/twitch-games.json', JSON.stringify(gameHistory) + '\n
 const gameMetadata = await buildGameMetadata(gameHistory, gamePlans,
   process.env.MOVIE_CATALOG_CACHE_URL?.replace(/movie-info\.json$/, 'game-metadata.json'));
 await writeFile('dist/data/game-metadata.json', JSON.stringify(gameMetadata) + '\n');
+const vodArt = await buildVodArt(gameHistory.archives,
+  process.env.MOVIE_CATALOG_CACHE_URL?.replace(/movie-info\.json$/, 'twitch-vod-art.json'));
+await writeFile('dist/data/twitch-vod-art.json', JSON.stringify(vodArt) + '\n');
 const watchtimeSnapshot = await watchtime;
 watchtimeSnapshot.days = await publishWatchtimeHistory(process.env.WATCHTIME_HISTORY_DIR, watchtimeSnapshot.periods.global);
 await writeFile('dist/data/watchtime.json', JSON.stringify(watchtimeSnapshot) + '\n');

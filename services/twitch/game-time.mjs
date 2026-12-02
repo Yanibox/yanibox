@@ -37,7 +37,8 @@ export class GameTime {
             const result = await this.api.helix('videos?' + new URLSearchParams({ user_id: this.config.broadcasterId, type: 'archive', first: '100' }));
             if (Array.isArray(result.data) && result.data.every(video => video.id && video.created_at)) {
               state.archives = result.data.map(video => ({ id: video.id, title: video.title,
-                startedAt: video.created_at, duration: video.duration, streamId: video.stream_id }));
+                startedAt: video.created_at, duration: video.duration, streamId: video.stream_id,
+                thumbnail: video.thumbnail_url?.replace('%{width}', '320').replace('%{height}', '180') || '' }));
               state.archivesCheckedAt = new Date().toISOString();
               this.store.set('gameArchivesCheckedAt', Date.now());
             }

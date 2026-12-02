@@ -5,7 +5,7 @@ import { historyGames } from './game-history-data.mjs';
 const $ = id => document.getElementById(id);
 const date = new Intl.DateTimeFormat('ru', { dateStyle: 'long', timeZone: 'Europe/Moscow' });
 const clock = new Intl.DateTimeFormat('ru', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Moscow' });
-let history = {}, plans = [], metadata = {}, selected = '', loading = false;
+let history = {}, plans = [], metadata = {}, vodArt = {}, selected = '', loading = false;
 const formatDate = seconds => seconds ? date.format(seconds * 1000) : 'Нет точной даты';
 function link(text, href) { const a = element('a', text); a.href = href; return a; }
 function average(game) {
@@ -53,6 +53,23 @@ function card(game) {
   item.append(button, average(game));
   return item;
 }
+function archiveCard(video) {
+  const item = element('li', null, 'game-card archive-card');
+  const anchor = link('', 'https://www.twitch.tv/videos/' + video.id);
+  anchor.className = 'archive-open';
+  const cover = element('div', null, 'game-cover archive-cover');
+  cover.append(element('span', '▶'));
+  const poster = posterUrl(video.thumbnail || vodArt[video.id]);
+  if (poster) {
+    const img = element('img'); img.src = poster; img.alt = ''; img.loading = 'lazy';
+    img.addEventListener('error', () => img.remove(), { once: true }); cover.append(img);
+  }
+  cover.append(element('span', String(video.duration || '').replace(/h/g, ' ч ').replace(/m/g, ' мин ').replace(/\d+s$/, '').trim(), 'archive-duration'));
+  const details = element('div', null, 'game-details');
+  details.append(element('p', formatDate(Date.parse(video.startedAt) / 1000), 'archive-date'),
+    element('h3', video.title), element('span', 'Смотреть запись ↗', 'game-more'));
+  anchor.append(cover, details); item.append(anchor); return item;
+}
 function render() {
   const all = games();
   const term = gameKey($('games-search').value);
@@ -63,6 +80,10 @@ function render() {
   $('games-cards').replaceChildren(...list.map(card));
   $('games-summary').textContent = `${list.length} из ${all.length} · ${gameDuration(list.reduce((n, g) => n + g.seconds, 0) / 60)}`;
   $('games-message').textContent = list.length ? '' : Object.keys(history.categories || {}).length ? 'По этим фильтрам ничего не найдено.' : 'История появится после первых наблюдений на стриме. Игры из прежнего списка сохранены в «Планах».';
+  if (!all.length && history.archives?.length && !$('games-search').value && !$('games-from').value && !$('games-to').value) {
+    $('games-message').textContent = '';
+    $('games-summary').textContent = `${history.archives.length} недавних эфиров`;
+  }
   $('games-updated').textContent = history.heartbeatAt ? 'HP: последнее наблюдение ' + new Intl.DateTimeFormat('ru', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Moscow' }).format(new Date(history.heartbeatAt)) : 'Ожидаем запуск сбора на HP.';
   if (history.heartbeatAt && Date.now() - Date.parse(history.heartbeatAt) > 10 * 60000) $('games-updated').textContent += ' · данные давно не обновлялись';
   if ($('game-detail').open) openGame(selected);
@@ -89,15 +110,14 @@ async function loadHistory() {
 async function refresh() {
   if (loading) return; loading = true;
   try {
-    const results = await Promise.allSettled([loadHistory(), load('games.json'), load('game-metadata.json')]);
+    const results = await Promise.allSettled([loadHistory(), load('games.json'), load('game-metadata.json'), load('twitch-vod-art.json')]);
     if (results[0].status === 'rejected') throw results[0].reason;
     history = results[0].value;
     if (results[1].status === 'fulfilled') plans = checkGames(results[1].value);
     if (results[2].status === 'fulfilled') metadata = results[2].value;
+    if (results[3].status === 'fulfilled') vodArt = results[3].value;
     render(); readHash();
-    $('game-archives').replaceChildren(...(history.archives || []).filter(v => /^\d+$/.test(v.id)).map(v => {
-      const row = element('li'); row.append(link(`${formatDate(Date.parse(v.startedAt) / 1000)} · ${v.title} · ${v.duration}`, 'https://www.twitch.tv/videos/' + v.id)); return row;
-    }));
+    $('game-archives').replaceChildren(...(history.archives || []).filter(v => /^\d+$/.test(v.id)).map(archiveCard));
     $('archives-section').hidden = !history.archives?.length;
   } catch (error) { $('games-message').textContent = error.message; }
   finally { loading = false; }
