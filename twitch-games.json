@@ -1,13 +1,8 @@
 {
   "startedAt": "2026-11-19T22:06:40.000Z",
-  "last": {
-    "category": "dudetrustme",
-    "at": 1796249871,
-    "uptime": 11486,
-    "streamId": "317455285844"
-  },
+  "last": null,
   "collector": "hp",
-  "heartbeatAt": "2026-12-02T22:17:51.788Z",
+  "heartbeatAt": "2026-12-02T22:20:51.780Z",
   "archives": [
     {
       "id": "2947307689",
