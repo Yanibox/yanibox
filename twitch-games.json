@@ -1,4 +1,63 @@
 {
   "startedAt": "2026-11-19T22:06:40.000Z",
-  "last": null
+  "last": null,
+  "collector": "hp",
+  "heartbeatAt": "2026-12-02T14:47:25.366Z",
+  "archives": [
+    {
+      "id": "2945585244",
+      "title": "🦕 ТАМ ЧЕТ С @agent_kycb #106 | !тг !tts",
+      "startedAt": "2026-11-30T21:24:13Z",
+      "duration": "49m0s",
+      "streamId": "317442370004"
+    },
+    {
+      "id": "2945466134",
+      "title": "🦕 ТАМ ЧЕТ С @agent_kycb #106 | !тг !tts",
+      "startedAt": "2026-11-30T19:02:04Z",
+      "duration": "2h18m32s",
+      "streamId": "317441339220"
+    },
+    {
+      "id": "2943514120",
+      "title": "🦕 НУ ДЕЛА #105 | !тг !tts",
+      "startedAt": "2026-11-28T18:57:48Z",
+      "duration": "4h4m30s",
+      "streamId": "317332889173"
+    },
+    {
+      "id": "2941568023",
+      "title": "🦕 УЧУСЬ ИГРАТЬ В SNAP #104 | !тг !tts",
+      "startedAt": "2026-11-26T19:10:33Z",
+      "duration": "3h7m3s",
+      "streamId": "317318011605"
+    },
+    {
+      "id": "2940581692",
+      "title": "🦕 ИГРЫ ДЛЯ УМНЫХ А Я ТУПОЙ А @agent_kycb НЕТ  #103 | !тг !tts",
+      "startedAt": "2026-11-25T19:04:27Z",
+      "duration": "4h33m14s",
+      "streamId": "317311386325"
+    },
+    {
+      "id": "2938616248",
+      "title": "🦕 НЕНАВИЖУ ПОНЕДЕЛЬНИКИ. СТРАШНО С @Agent_Kycb  #102 | !тг !tts",
+      "startedAt": "2026-11-23T19:21:18Z",
+      "duration": "4h10m4s",
+      "streamId": "317391723476"
+    },
+    {
+      "id": "2935199354",
+      "title": "🦕 ХАЙПОВОЗ С @Agent_Kycb В ВИВИРХИР #101 | !тг !tts",
+      "startedAt": "2026-11-20T18:46:41Z",
+      "duration": "3h23m40s",
+      "streamId": "317275352661"
+    }
+  ],
+  "archivesCheckedAt": "2026-12-02T14:47:25.640Z",
+  "version": 2,
+  "categories": {},
+  "legacySeconds": {},
+  "segments": [],
+  "seconds": {}
 }
