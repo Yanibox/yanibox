@@ -1,13 +1,13 @@
 {
   "startedAt": "2026-11-19T22:06:40.000Z",
   "last": {
-    "category": "justchatting",
-    "at": 1796241411,
-    "uptime": 3026,
+    "category": "dudetrustme",
+    "at": 1796241591,
+    "uptime": 3206,
     "streamId": "317455285844"
   },
   "collector": "hp",
-  "heartbeatAt": "2026-12-02T19:56:51.532Z",
+  "heartbeatAt": "2026-12-02T19:59:51.574Z",
   "archives": [
     {
       "id": "2945585244",
@@ -66,6 +66,11 @@
       "name": "Just Chatting",
       "id": "509658",
       "poster": "https://static-cdn.jtvnw.net/ttv-boxart/509658-285x380.jpg"
+    },
+    "dudetrustme": {
+      "name": "Dude, Trust Me",
+      "id": "380491258",
+      "poster": "https://static-cdn.jtvnw.net/ttv-boxart/380491258-285x380.jpg"
     }
   },
   "legacySeconds": {},
@@ -79,12 +84,12 @@
     {
       "category": "justchatting",
       "start": 1796238411,
-      "end": 1796241411,
+      "end": 1796241591,
       "streamId": "317455285844"
     }
   ],
   "seconds": {
-    "justchatting": 4346
+    "justchatting": 4526
   },
-  "updatedAt": "2026-12-02T19:56:51.000Z"
+  "updatedAt": "2026-12-02T19:59:51.000Z"
 }
