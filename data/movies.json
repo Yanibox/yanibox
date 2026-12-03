@@ -1,5 +1,5 @@
 {
-  "revision": "b727fdb9-c0c7-4f33-bf51-7e819f6b74ae",
+  "revision": "3c1d7724-475f-458d-bbad-31a8c26dfb40",
   "items": [
     {
       "id": "sheet-films-order-17",
@@ -1064,25 +1064,6 @@
       "plannedOn": "",
       "plannedTime": "",
       "created": "2026-11-30T22:07:39.394859283Z"
-    },
-    {
-      "id": "twitch-900de4fe-8f7c-4445-b71c-1e73ce4a3852",
-      "title": "Игры Разумов 2019",
-      "viewer": "molodoi49",
-      "source": "",
-      "rewardTitle": "Смотрим фильм до 2х часов",
-      "category": "",
-      "status": "queued",
-      "rating": null,
-      "poster": "",
-      "autoPoster": "",
-      "runtime": null,
-      "note": "",
-      "watchedOn": "",
-      "orderedOn": "",
-      "plannedOn": "",
-      "plannedTime": "",
-      "created": "2026-12-03T19:26:56.691Z"
     }
   ],
   "seen": [
