@@ -1,5 +1,5 @@
 {
-  "revision": "511569df-2e3e-42fb-b1ac-8c059562d02f",
+  "revision": "bb714d23-6fac-49e6-a2ba-191851091068",
   "items": [
     {
       "id": "sheet-films-order-17",
@@ -1064,6 +1064,25 @@
       "plannedOn": "",
       "plannedTime": "",
       "created": "2026-11-30T22:07:39.394859283Z"
+    },
+    {
+      "id": "twitch-f2244cc4-381f-48bf-aa8a-33905eb818a7",
+      "title": "обсессия",
+      "viewer": "i_sergeevna_i",
+      "source": "",
+      "rewardTitle": "Смотрим фильм до 2х часов",
+      "category": "",
+      "status": "queued",
+      "rating": null,
+      "poster": "",
+      "autoPoster": "",
+      "runtime": null,
+      "note": "",
+      "watchedOn": "",
+      "orderedOn": "",
+      "plannedOn": "",
+      "plannedTime": "",
+      "created": "2026-12-03T19:26:04.607Z"
     }
   ],
   "seen": [
@@ -1071,6 +1090,7 @@
     "f445b256-d2ae-452e-83f0-b82ce0b6673d",
     "fff2d3b6-488d-4d94-ad09-e6d80d4dbc02",
     "b5bf6fe2-227e-4dfb-a94d-a8a6a0ca8b26",
-    "a4f660d0-79ff-423e-b7fd-fb739248ea0a"
+    "a4f660d0-79ff-423e-b7fd-fb739248ea0a",
+    "f2244cc4-381f-48bf-aa8a-33905eb818a7"
   ]
 }
