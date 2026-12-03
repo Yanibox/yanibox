@@ -1,5 +1,5 @@
 {
-  "revision": "bcc597ab-2451-46b1-ac94-efa7bed7cf41",
+  "revision": "b727fdb9-c0c7-4f33-bf51-7e819f6b74ae",
   "items": [
     {
       "id": "sheet-films-order-17",
@@ -1064,25 +1064,6 @@
       "plannedOn": "",
       "plannedTime": "",
       "created": "2026-11-30T22:07:39.394859283Z"
-    },
-    {
-      "id": "twitch-6e7680fe-261c-4132-bbd4-a64ae9bfa342",
-      "title": "Ирландец",
-      "viewer": "blskwica",
-      "source": "",
-      "rewardTitle": "Смотрим фильм до 2х часов",
-      "category": "",
-      "status": "queued",
-      "rating": null,
-      "poster": "",
-      "autoPoster": "",
-      "runtime": null,
-      "note": "",
-      "watchedOn": "",
-      "orderedOn": "",
-      "plannedOn": "",
-      "plannedTime": "",
-      "created": "2026-12-03T19:26:27.465Z"
     },
     {
       "id": "twitch-900de4fe-8f7c-4445-b71c-1e73ce4a3852",
