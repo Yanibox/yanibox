@@ -2,13 +2,13 @@
   "startedAt": "2026-11-19T22:06:40.000Z",
   "last": null,
   "collector": "hp",
-  "heartbeatAt": "2026-12-03T02:44:52.122Z",
+  "heartbeatAt": "2026-12-03T02:47:52.117Z",
   "archives": [
     {
       "id": "2947307689",
       "title": "🦕 ТАМ ЧЕТ С @agent_kycb и @basila #106 | !тг !tts",
       "startedAt": "2026-12-02T19:06:30Z",
-      "duration": "1h41m21s",
+      "duration": "3h12m6s",
       "streamId": "317455285844"
     },
     {
@@ -68,7 +68,7 @@
       "streamId": "317275352661"
     }
   ],
-  "archivesCheckedAt": "2026-12-02T20:47:52.049Z",
+  "archivesCheckedAt": "2026-12-03T02:47:52.441Z",
   "version": 2,
   "categories": {
     "justchatting": {
