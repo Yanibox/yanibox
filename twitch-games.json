@@ -2,13 +2,20 @@
   "startedAt": "2026-11-19T22:06:40.000Z",
   "last": {
     "category": "justchatting",
-    "at": 1796330713,
-    "uptime": 6597,
+    "at": 1796330893,
+    "uptime": 6777,
     "streamId": "317462064084"
   },
   "collector": "hp",
-  "heartbeatAt": "2026-12-03T20:45:13.416Z",
+  "heartbeatAt": "2026-12-03T20:48:13.139Z",
   "archives": [
+    {
+      "id": "2948198367",
+      "title": "🦕 СМОТРИМ ЗАКАЗЫ ЗРИТЕЛЕЙ #107 | !тг !tts",
+      "startedAt": "2026-12-03T18:55:21Z",
+      "duration": "1h52m52s",
+      "streamId": "317462064084"
+    },
     {
       "id": "2947307689",
       "title": "🦕 ТАМ ЧЕТ С @agent_kycb и @basila #106 | !тг !tts",
@@ -73,7 +80,7 @@
       "streamId": "317275352661"
     }
   ],
-  "archivesCheckedAt": "2026-12-03T14:47:54.294Z",
+  "archivesCheckedAt": "2026-12-03T20:48:13.459Z",
   "version": 2,
   "categories": {
     "justchatting": {
@@ -110,13 +117,13 @@
     {
       "category": "justchatting",
       "start": 1796324172,
-      "end": 1796330713,
+      "end": 1796330893,
       "streamId": "317462064084"
     }
   ],
   "seconds": {
-    "justchatting": 11067,
+    "justchatting": 11247,
     "dudetrustme": 8280
   },
-  "updatedAt": "2026-12-03T20:45:13.000Z"
+  "updatedAt": "2026-12-03T20:48:13.000Z"
 }
