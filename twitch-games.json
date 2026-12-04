@@ -1,13 +1,13 @@
 {
   "startedAt": "2026-11-19T22:06:40.000Z",
   "last": {
-    "category": "justchatting",
-    "at": 1796410876,
-    "uptime": 966,
+    "category": "petitplanet",
+    "at": 1796411057,
+    "uptime": 1147,
     "streamId": "317374683733"
   },
   "collector": "hp",
-  "heartbeatAt": "2026-12-04T19:01:16.878Z",
+  "heartbeatAt": "2026-12-04T19:04:17.178Z",
   "archives": [
     {
       "id": "2948198367",
@@ -92,6 +92,11 @@
       "name": "Dude, Trust Me",
       "id": "380491258",
       "poster": "https://static-cdn.jtvnw.net/ttv-boxart/380491258-285x380.jpg"
+    },
+    "petitplanet": {
+      "name": "Petit Planet",
+      "id": "2110853464",
+      "poster": "https://static-cdn.jtvnw.net/ttv-boxart/2110853464-285x380.jpg"
     }
   },
   "legacySeconds": {},
@@ -123,13 +128,20 @@
     {
       "category": "justchatting",
       "start": 1796409976,
-      "end": 1796410876,
+      "end": 1796410936,
+      "streamId": "317374683733"
+    },
+    {
+      "category": "petitplanet",
+      "start": 1796410936,
+      "end": 1796411057,
       "streamId": "317374683733"
     }
   ],
   "seconds": {
-    "justchatting": 17367,
-    "dudetrustme": 8280
+    "justchatting": 17427,
+    "dudetrustme": 8280,
+    "petitplanet": 121
   },
-  "updatedAt": "2026-12-04T19:01:16.000Z"
+  "updatedAt": "2026-12-04T19:04:17.000Z"
 }
