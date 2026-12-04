@@ -2,13 +2,20 @@
   "startedAt": "2026-11-19T22:06:40.000Z",
   "last": {
     "category": "petitplanet",
-    "at": 1796417176,
-    "uptime": 7266,
+    "at": 1796417357,
+    "uptime": 7447,
     "streamId": "317374683733"
   },
   "collector": "hp",
-  "heartbeatAt": "2026-12-04T20:46:16.997Z",
+  "heartbeatAt": "2026-12-04T20:49:17.003Z",
   "archives": [
+    {
+      "id": "2949107925",
+      "title": "🦕 ЭНИМАЛ КРОССИНГ РАЗБИРАЕМСЯ #108 | !тг !tts",
+      "startedAt": "2026-12-04T18:45:15Z",
+      "duration": "2h4m2s",
+      "streamId": "317374683733"
+    },
     {
       "id": "2948198367",
       "title": "🦕 СМОТРИМ ЗАКАЗЫ ЗРИТЕЛЕЙ #107 | !тг !tts",
@@ -80,7 +87,7 @@
       "streamId": "317275352661"
     }
   ],
-  "archivesCheckedAt": "2026-12-04T14:49:16.507Z",
+  "archivesCheckedAt": "2026-12-04T20:49:17.331Z",
   "version": 2,
   "categories": {
     "justchatting": {
@@ -134,14 +141,14 @@
     {
       "category": "petitplanet",
       "start": 1796410936,
-      "end": 1796417176,
+      "end": 1796417357,
       "streamId": "317374683733"
     }
   ],
   "seconds": {
     "justchatting": 17427,
     "dudetrustme": 8280,
-    "petitplanet": 6240
+    "petitplanet": 6421
   },
-  "updatedAt": "2026-12-04T20:46:16.000Z"
+  "updatedAt": "2026-12-04T20:49:17.000Z"
 }
