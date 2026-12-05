@@ -2,7 +2,7 @@
   "startedAt": "2026-11-19T22:06:40.000Z",
   "last": null,
   "collector": "hp",
-  "heartbeatAt": "2026-12-05T14:46:19.126Z",
+  "heartbeatAt": "2026-12-05T14:49:19.445Z",
   "archives": [
     {
       "id": "2949107925",
@@ -73,16 +73,9 @@
       "startedAt": "2026-11-23T19:21:18Z",
       "duration": "4h10m4s",
       "streamId": "317391723476"
-    },
-    {
-      "id": "2935199354",
-      "title": "🦕 ХАЙПОВОЗ С @Agent_Kycb В ВИВИРХИР #101 | !тг !tts",
-      "startedAt": "2026-11-20T18:46:41Z",
-      "duration": "3h23m40s",
-      "streamId": "317275352661"
     }
   ],
-  "archivesCheckedAt": "2026-12-05T08:49:19.143Z",
+  "archivesCheckedAt": "2026-12-05T14:49:19.775Z",
   "version": 2,
   "categories": {
     "justchatting": {
