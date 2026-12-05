@@ -2,13 +2,20 @@
   "startedAt": "2026-11-19T22:06:40.000Z",
   "last": {
     "category": "justchatting",
-    "at": 1796503639,
-    "uptime": 6032,
+    "at": 1796503819,
+    "uptime": 6212,
     "streamId": "317420705622"
   },
   "collector": "hp",
-  "heartbeatAt": "2026-12-05T20:47:19.513Z",
+  "heartbeatAt": "2026-12-05T20:50:19.518Z",
   "archives": [
+    {
+      "id": "2950247465",
+      "title": "🦕 ЗАКАЗЫ ПАПЕЩЕКОВ  #109 | !тг !tts",
+      "startedAt": "2026-12-05T19:06:52Z",
+      "duration": "1h43m27s",
+      "streamId": "317420705622"
+    },
     {
       "id": "2949107925",
       "title": "🦕 ЭНИМАЛ КРОССИНГ РАЗБИРАЕМСЯ #108 | !тг !tts",
@@ -80,7 +87,7 @@
       "streamId": "317391723476"
     }
   ],
-  "archivesCheckedAt": "2026-12-05T14:49:19.775Z",
+  "archivesCheckedAt": "2026-12-05T20:50:19.857Z",
   "version": 2,
   "categories": {
     "justchatting": {
@@ -146,14 +153,14 @@
     {
       "category": "justchatting",
       "start": 1796501539,
-      "end": 1796503639,
+      "end": 1796503819,
       "streamId": "317420705622"
     }
   ],
   "seconds": {
-    "justchatting": 19527,
+    "justchatting": 19707,
     "dudetrustme": 8280,
     "petitplanet": 11401
   },
-  "updatedAt": "2026-12-05T20:47:19.000Z"
+  "updatedAt": "2026-12-05T20:50:19.000Z"
 }
