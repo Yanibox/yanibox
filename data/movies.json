@@ -1,5 +1,5 @@
 {
-  "revision": "3c1d7724-475f-458d-bbad-31a8c26dfb40",
+  "revision": "cc875c1a-1d40-4c4e-b195-036e3651479a",
   "items": [
     {
       "id": "sheet-films-order-17",
@@ -46,13 +46,13 @@
       "source": "",
       "rewardTitle": "Деньги",
       "category": "",
-      "status": "queued",
+      "status": "watched",
       "rating": null,
       "poster": "",
       "autoPoster": "https://st.kp.yandex.net/images/film_big/906654.jpg",
       "runtime": 141,
       "note": "",
-      "watchedOn": "",
+      "watchedOn": "2026-12-06",
       "orderedOn": "2026-11-07",
       "plannedOn": "",
       "plannedTime": "",
