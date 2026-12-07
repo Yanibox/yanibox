@@ -1,5 +1,5 @@
 {
-  "revision": "cc875c1a-1d40-4c4e-b195-036e3651479a",
+  "revision": "5cf9fb53-9d6a-4889-b4ce-15532a2bd996",
   "items": [
     {
       "id": "sheet-films-order-17",
@@ -1064,6 +1064,25 @@
       "plannedOn": "",
       "plannedTime": "",
       "created": "2026-11-30T22:07:39.394859283Z"
+    },
+    {
+      "id": "twitch-367946c3-ad99-4295-9bdd-fd1fa3cbce45",
+      "title": "зверопой",
+      "viewer": "slanekrist",
+      "source": "",
+      "rewardTitle": "Смотрим фильм до 2х часов",
+      "category": "",
+      "status": "queued",
+      "rating": null,
+      "poster": "",
+      "autoPoster": "",
+      "runtime": null,
+      "note": "",
+      "watchedOn": "",
+      "orderedOn": "",
+      "plannedOn": "",
+      "plannedTime": "",
+      "created": "2026-12-07T21:58:03.024Z"
     }
   ],
   "seen": [
@@ -1075,6 +1094,7 @@
     "f2244cc4-381f-48bf-aa8a-33905eb818a7",
     "df90ba58-64e8-44fb-b80c-1088d6fa1954",
     "6e7680fe-261c-4132-bbd4-a64ae9bfa342",
-    "900de4fe-8f7c-4445-b71c-1e73ce4a3852"
+    "900de4fe-8f7c-4445-b71c-1e73ce4a3852",
+    "367946c3-ad99-4295-9bdd-fd1fa3cbce45"
   ]
 }
