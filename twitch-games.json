@@ -2,13 +2,20 @@
   "startedAt": "2026-11-19T22:06:40.000Z",
   "last": {
     "category": "petitplanet",
-    "at": 1796676761,
-    "uptime": 7937,
+    "at": 1796676941,
+    "uptime": 8117,
     "streamId": "317398064341"
   },
   "collector": "hp",
-  "heartbeatAt": "2026-12-07T20:52:41.714Z",
+  "heartbeatAt": "2026-12-07T20:55:41.715Z",
   "archives": [
+    {
+      "id": "2952172473",
+      "title": "🦕 ЛУЧШАЯ ИГРА В МИРЕ ОБУЧАЕМ @agent_kycb #110 | !тг !tts",
+      "startedAt": "2026-12-07T18:40:30Z",
+      "duration": "2h15m11s",
+      "streamId": "317398064341"
+    },
     {
       "id": "2950247465",
       "title": "🦕 ЗАКАЗЫ ПАПЕЩЕКОВ  #109 | !тг !tts",
@@ -87,7 +94,7 @@
       "streamId": "317391723476"
     }
   ],
-  "archivesCheckedAt": "2026-12-07T14:55:41.564Z",
+  "archivesCheckedAt": "2026-12-07T20:55:42.037Z",
   "version": 2,
   "categories": {
     "justchatting": {
@@ -165,14 +172,14 @@
     {
       "category": "petitplanet",
       "start": 1796669981,
-      "end": 1796676761,
+      "end": 1796676941,
       "streamId": "317398064341"
     }
   ],
   "seconds": {
     "justchatting": 27087,
     "dudetrustme": 8280,
-    "petitplanet": 18181
+    "petitplanet": 18361
   },
-  "updatedAt": "2026-12-07T20:52:41.000Z"
+  "updatedAt": "2026-12-07T20:55:41.000Z"
 }
