@@ -2,7 +2,7 @@
   "startedAt": "2026-11-19T22:06:40.000Z",
   "last": null,
   "collector": "hp",
-  "heartbeatAt": "2026-12-08T08:52:43.329Z",
+  "heartbeatAt": "2026-12-08T08:55:43.331Z",
   "archives": [
     {
       "id": "2952172473",
@@ -80,16 +80,9 @@
       "startedAt": "2026-11-25T19:04:27Z",
       "duration": "4h33m14s",
       "streamId": "317311386325"
-    },
-    {
-      "id": "2938616248",
-      "title": "🦕 НЕНАВИЖУ ПОНЕДЕЛЬНИКИ. СТРАШНО С @Agent_Kycb  #102 | !тг !tts",
-      "startedAt": "2026-11-23T19:21:18Z",
-      "duration": "4h10m4s",
-      "streamId": "317391723476"
     }
   ],
-  "archivesCheckedAt": "2026-12-08T02:55:43.237Z",
+  "archivesCheckedAt": "2026-12-08T08:55:43.653Z",
   "version": 2,
   "categories": {
     "justchatting": {
