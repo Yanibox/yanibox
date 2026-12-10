@@ -2,13 +2,20 @@
   "startedAt": "2026-11-19T22:06:40.000Z",
   "last": {
     "category": "petitplanet",
-    "at": 1796936026,
-    "uptime": 7318,
+    "at": 1796936206,
+    "uptime": 7498,
     "streamId": "317454239446"
   },
   "collector": "hp",
-  "heartbeatAt": "2026-12-10T20:53:46.914Z",
+  "heartbeatAt": "2026-12-10T20:56:46.927Z",
   "archives": [
+    {
+      "id": "2954918570",
+      "title": "🦕 ЭТОТ ПАРЕНЬ ХОЧЕТ ПОЛИТЬ ТВОЙ ОГУРЧИК #111 | !тг !tts",
+      "startedAt": "2026-12-10T18:51:54Z",
+      "duration": "2h4m53s",
+      "streamId": "317454239446"
+    },
     {
       "id": "2952172473",
       "title": "🦕 ЛУЧШАЯ ИГРА В МИРЕ ОБУЧАЕМ @agent_kycb #110 | !тг !tts",
@@ -80,7 +87,7 @@
       "streamId": "317318011605"
     }
   ],
-  "archivesCheckedAt": "2026-12-10T14:56:46.333Z",
+  "archivesCheckedAt": "2026-12-10T20:56:47.261Z",
   "version": 2,
   "categories": {
     "justchatting": {
@@ -164,14 +171,14 @@
     {
       "category": "petitplanet",
       "start": 1796928766,
-      "end": 1796936026,
+      "end": 1796936206,
       "streamId": "317454239446"
     }
   ],
   "seconds": {
     "justchatting": 27087,
     "dudetrustme": 8280,
-    "petitplanet": 33601
+    "petitplanet": 33781
   },
-  "updatedAt": "2026-12-10T20:53:46.000Z"
+  "updatedAt": "2026-12-10T20:56:46.000Z"
 }
