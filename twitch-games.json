@@ -2,7 +2,7 @@
   "startedAt": "2026-11-19T22:06:40.000Z",
   "last": null,
   "collector": "hp",
-  "heartbeatAt": "2026-12-10T08:53:45.159Z",
+  "heartbeatAt": "2026-12-10T08:56:45.161Z",
   "archives": [
     {
       "id": "2952172473",
@@ -73,16 +73,9 @@
       "startedAt": "2026-11-26T19:10:33Z",
       "duration": "3h7m3s",
       "streamId": "317318011605"
-    },
-    {
-      "id": "2940581692",
-      "title": "🦕 ИГРЫ ДЛЯ УМНЫХ А Я ТУПОЙ А @agent_kycb НЕТ  #103 | !тг !tts",
-      "startedAt": "2026-11-25T19:04:27Z",
-      "duration": "4h33m14s",
-      "streamId": "317311386325"
     }
   ],
-  "archivesCheckedAt": "2026-12-10T02:56:44.780Z",
+  "archivesCheckedAt": "2026-12-10T08:56:45.498Z",
   "version": 2,
   "categories": {
     "justchatting": {
