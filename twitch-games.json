@@ -2,12 +2,12 @@
   "startedAt": "2026-11-19T22:06:40.000Z",
   "last": {
     "category": "petitplanet",
-    "at": 1797028370,
-    "uptime": 13457,
+    "at": 1797028550,
+    "uptime": 13637,
     "streamId": "317517227476"
   },
   "collector": "hp",
-  "heartbeatAt": "2026-12-11T22:32:50.084Z",
+  "heartbeatAt": "2026-12-11T22:35:50.114Z",
   "archives": [
     {
       "id": "2955836661",
@@ -177,14 +177,14 @@
     {
       "category": "petitplanet",
       "start": 1797014929,
-      "end": 1797028370,
+      "end": 1797028550,
       "streamId": "317517227476"
     }
   ],
   "seconds": {
     "justchatting": 27087,
     "dudetrustme": 8280,
-    "petitplanet": 51663
+    "petitplanet": 51843
   },
-  "updatedAt": "2026-12-11T22:32:50.000Z"
+  "updatedAt": "2026-12-11T22:35:50.000Z"
 }
