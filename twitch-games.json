@@ -2,7 +2,7 @@
   "startedAt": "2026-11-19T22:06:40.000Z",
   "last": null,
   "collector": "hp",
-  "heartbeatAt": "2026-12-11T08:55:48.308Z",
+  "heartbeatAt": "2026-12-11T08:58:48.323Z",
   "archives": [
     {
       "id": "2954918570",
@@ -73,16 +73,9 @@
       "startedAt": "2026-11-28T18:57:48Z",
       "duration": "4h4m30s",
       "streamId": "317332889173"
-    },
-    {
-      "id": "2941568023",
-      "title": "🦕 УЧУСЬ ИГРАТЬ В SNAP #104 | !тг !tts",
-      "startedAt": "2026-11-26T19:10:33Z",
-      "duration": "3h7m3s",
-      "streamId": "317318011605"
     }
   ],
-  "archivesCheckedAt": "2026-12-11T02:58:48.033Z",
+  "archivesCheckedAt": "2026-12-11T08:58:48.658Z",
   "version": 2,
   "categories": {
     "justchatting": {
