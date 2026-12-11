@@ -2,13 +2,20 @@
   "startedAt": "2026-11-19T22:06:40.000Z",
   "last": {
     "category": "petitplanet",
-    "at": 1797022549,
-    "uptime": 7636,
+    "at": 1797022729,
+    "uptime": 7816,
     "streamId": "317517227476"
   },
   "collector": "hp",
-  "heartbeatAt": "2026-12-11T20:55:49.833Z",
+  "heartbeatAt": "2026-12-11T20:58:49.857Z",
   "archives": [
+    {
+      "id": "2955836661",
+      "title": "🦕YTDTHJZNYSQ HFCXBK #112 | !тг !tts",
+      "startedAt": "2026-12-11T18:48:38Z",
+      "duration": "2h10m12s",
+      "streamId": "317517227476"
+    },
     {
       "id": "2954918570",
       "title": "🦕 ЭТОТ ПАРЕНЬ ХОЧЕТ ПОЛИТЬ ТВОЙ ОГУРЧИК #111 | !тг !tts",
@@ -80,7 +87,7 @@
       "streamId": "317332889173"
     }
   ],
-  "archivesCheckedAt": "2026-12-11T14:58:49.598Z",
+  "archivesCheckedAt": "2026-12-11T20:58:50.325Z",
   "version": 2,
   "categories": {
     "justchatting": {
@@ -170,14 +177,14 @@
     {
       "category": "petitplanet",
       "start": 1797014929,
-      "end": 1797022549,
+      "end": 1797022729,
       "streamId": "317517227476"
     }
   ],
   "seconds": {
     "justchatting": 27087,
     "dudetrustme": 8280,
-    "petitplanet": 45842
+    "petitplanet": 46022
   },
-  "updatedAt": "2026-12-11T20:55:49.000Z"
+  "updatedAt": "2026-12-11T20:58:49.000Z"
 }
