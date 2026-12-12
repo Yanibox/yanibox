@@ -2,13 +2,20 @@
   "startedAt": "2026-11-19T22:06:40.000Z",
   "last": {
     "category": "justchatting",
-    "at": 1797109012,
-    "uptime": 5564,
+    "at": 1797109192,
+    "uptime": 5744,
     "streamId": "317525052372"
   },
   "collector": "hp",
-  "heartbeatAt": "2026-12-12T20:56:52.628Z",
+  "heartbeatAt": "2026-12-12T20:59:52.633Z",
   "archives": [
+    {
+      "id": "2956894403",
+      "title": "🦕АУК + ПРОСМОТР #113 | !тг !tts",
+      "startedAt": "2026-12-12T19:24:13Z",
+      "duration": "1h35m39s",
+      "streamId": "317525052372"
+    },
     {
       "id": "2955836661",
       "title": "🦕YTDTHJZNYSQ HFCXBK #112 | !тг !tts",
@@ -87,7 +94,7 @@
       "streamId": "317332889173"
     }
   ],
-  "archivesCheckedAt": "2026-12-12T14:59:52.514Z",
+  "archivesCheckedAt": "2026-12-12T20:59:52.971Z",
   "version": 2,
   "categories": {
     "justchatting": {
@@ -183,14 +190,14 @@
     {
       "category": "justchatting",
       "start": 1797103492,
-      "end": 1797109012,
+      "end": 1797109192,
       "streamId": "317525052372"
     }
   ],
   "seconds": {
-    "justchatting": 32607,
+    "justchatting": 32787,
     "dudetrustme": 8280,
     "petitplanet": 57123
   },
-  "updatedAt": "2026-12-12T20:56:52.000Z"
+  "updatedAt": "2026-12-12T20:59:52.000Z"
 }
