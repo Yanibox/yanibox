@@ -2,13 +2,13 @@
   "startedAt": "2026-11-19T22:06:40.000Z",
   "last": null,
   "collector": "hp",
-  "heartbeatAt": "2026-12-12T02:56:50.870Z",
+  "heartbeatAt": "2026-12-12T02:59:50.879Z",
   "archives": [
     {
       "id": "2955836661",
       "title": "🦕YTDTHJZNYSQ HFCXBK #112 | !тг !tts",
       "startedAt": "2026-12-11T18:48:38Z",
-      "duration": "2h10m12s",
+      "duration": "5h15m23s",
       "streamId": "317517227476"
     },
     {
@@ -82,7 +82,7 @@
       "streamId": "317332889173"
     }
   ],
-  "archivesCheckedAt": "2026-12-11T20:58:50.325Z",
+  "archivesCheckedAt": "2026-12-12T02:59:51.222Z",
   "version": 2,
   "categories": {
     "justchatting": {
