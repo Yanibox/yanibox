@@ -2,7 +2,7 @@
   "startedAt": "2026-11-19T22:06:40.000Z",
   "last": null,
   "collector": "hp",
-  "heartbeatAt": "2026-12-13T08:57:53.865Z",
+  "heartbeatAt": "2026-12-13T09:00:53.884Z",
   "archives": [
     {
       "id": "2956894403",
@@ -80,16 +80,9 @@
       "startedAt": "2026-11-30T19:02:04Z",
       "duration": "2h18m32s",
       "streamId": "317441339220"
-    },
-    {
-      "id": "2943514120",
-      "title": "🦕 НУ ДЕЛА #105 | !тг !tts",
-      "startedAt": "2026-11-28T18:57:48Z",
-      "duration": "4h4m30s",
-      "streamId": "317332889173"
     }
   ],
-  "archivesCheckedAt": "2026-12-13T02:59:53.819Z",
+  "archivesCheckedAt": "2026-12-13T09:00:54.212Z",
   "version": 2,
   "categories": {
     "justchatting": {
