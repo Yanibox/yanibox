@@ -1,13 +1,8 @@
 {
   "startedAt": "2026-11-19T22:06:40.000Z",
-  "last": {
-    "category": "dota2",
-    "at": 1797121793,
-    "uptime": 18345,
-    "streamId": "317525052372"
-  },
+  "last": null,
   "collector": "hp",
-  "heartbeatAt": "2026-12-13T00:29:53.249Z",
+  "heartbeatAt": "2026-12-13T00:32:53.174Z",
   "archives": [
     {
       "id": "2956894403",
@@ -201,7 +196,7 @@
     {
       "category": "dota2",
       "start": 1797121253,
-      "end": 1797121793,
+      "end": 1797121853,
       "streamId": "317525052372"
     }
   ],
@@ -209,7 +204,7 @@
     "justchatting": 44848,
     "dudetrustme": 8280,
     "petitplanet": 57123,
-    "dota2": 540
+    "dota2": 600
   },
-  "updatedAt": "2026-12-13T00:29:53.000Z"
+  "updatedAt": "2026-12-13T00:30:53.000Z"
 }
