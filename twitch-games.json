@@ -2,13 +2,13 @@
   "startedAt": "2026-11-19T22:06:40.000Z",
   "last": null,
   "collector": "hp",
-  "heartbeatAt": "2026-12-13T02:56:53.491Z",
+  "heartbeatAt": "2026-12-13T02:59:53.494Z",
   "archives": [
     {
       "id": "2956894403",
       "title": "🦕АУК + ПРОСМОТР #113 | !тг !tts",
       "startedAt": "2026-12-12T19:24:13Z",
-      "duration": "1h35m39s",
+      "duration": "5h7m6s",
       "streamId": "317525052372"
     },
     {
@@ -89,7 +89,7 @@
       "streamId": "317332889173"
     }
   ],
-  "archivesCheckedAt": "2026-12-12T20:59:52.971Z",
+  "archivesCheckedAt": "2026-12-13T02:59:53.819Z",
   "version": 2,
   "categories": {
     "justchatting": {
