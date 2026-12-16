@@ -1,13 +1,13 @@
 {
   "startedAt": "2026-11-19T22:06:40.000Z",
   "last": {
-    "category": "justchatting",
-    "at": 1797449765,
-    "uptime": 2928,
+    "category": "wewereheretogether",
+    "at": 1797449945,
+    "uptime": 3108,
     "streamId": "317495167446"
   },
   "collector": "hp",
-  "heartbeatAt": "2026-12-16T19:36:05.636Z",
+  "heartbeatAt": "2026-12-16T19:39:05.643Z",
   "archives": [
     {
       "id": "2956894403",
@@ -95,6 +95,11 @@
       "name": "Dota 2",
       "id": "29595",
       "poster": "https://static-cdn.jtvnw.net/ttv-boxart/29595-285x380.jpg"
+    },
+    "wewereheretogether": {
+      "name": "We Were Here Together",
+      "id": "509862",
+      "poster": "https://static-cdn.jtvnw.net/ttv-boxart/509862-285x380.jpg"
     }
   },
   "legacySeconds": {},
@@ -186,15 +191,15 @@
     {
       "category": "justchatting",
       "start": 1797446885,
-      "end": 1797449765,
+      "end": 1797449945,
       "streamId": "317495167446"
     }
   ],
   "seconds": {
-    "justchatting": 47728,
+    "justchatting": 47908,
     "dudetrustme": 8280,
     "petitplanet": 57123,
     "dota2": 600
   },
-  "updatedAt": "2026-12-16T19:36:05.000Z"
+  "updatedAt": "2026-12-16T19:39:05.000Z"
 }
