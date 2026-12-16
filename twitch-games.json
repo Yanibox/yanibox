@@ -2,12 +2,12 @@
   "startedAt": "2026-11-19T22:06:40.000Z",
   "last": {
     "category": "wewereheretogether",
-    "at": 1797450305,
-    "uptime": 3468,
+    "at": 1797450485,
+    "uptime": 3648,
     "streamId": "317495167446"
   },
   "collector": "hp",
-  "heartbeatAt": "2026-12-16T19:45:05.645Z",
+  "heartbeatAt": "2026-12-16T19:48:05.666Z",
   "archives": [
     {
       "id": "2956894403",
@@ -197,7 +197,7 @@
     {
       "category": "wewereheretogether",
       "start": 1797449945,
-      "end": 1797450305,
+      "end": 1797450485,
       "streamId": "317495167446"
     }
   ],
@@ -206,7 +206,7 @@
     "dudetrustme": 8280,
     "petitplanet": 57123,
     "dota2": 600,
-    "wewereheretogether": 360
+    "wewereheretogether": 540
   },
-  "updatedAt": "2026-12-16T19:45:05.000Z"
+  "updatedAt": "2026-12-16T19:48:05.000Z"
 }
