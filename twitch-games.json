@@ -2,13 +2,20 @@
   "startedAt": "2026-11-19T22:06:40.000Z",
   "last": {
     "category": "petitplanet",
-    "at": 1797454986,
-    "uptime": 8149,
+    "at": 1797455166,
+    "uptime": 8329,
     "streamId": "317495167446"
   },
   "collector": "hp",
-  "heartbeatAt": "2026-12-16T21:03:06.033Z",
+  "heartbeatAt": "2026-12-16T21:06:06.037Z",
   "archives": [
+    {
+      "id": "2960549336",
+      "title": "🦕ТУГЕЗЕР С @agent_kycb #114 | !тг !tts",
+      "startedAt": "2026-12-16T18:47:22Z",
+      "duration": "2h18m44s",
+      "streamId": "317495167446"
+    },
     {
       "id": "2956894403",
       "title": "🦕АУК + ПРОСМОТР #113 | !тг !tts",
@@ -73,7 +80,7 @@
       "streamId": "317398490838"
     }
   ],
-  "archivesCheckedAt": "2026-12-16T15:06:05.296Z",
+  "archivesCheckedAt": "2026-12-16T21:06:06.355Z",
   "version": 2,
   "categories": {
     "justchatting": {
@@ -209,16 +216,16 @@
     {
       "category": "petitplanet",
       "start": 1797451085,
-      "end": 1797454986,
+      "end": 1797455166,
       "streamId": "317495167446"
     }
   ],
   "seconds": {
     "justchatting": 47968,
     "dudetrustme": 8280,
-    "petitplanet": 61024,
+    "petitplanet": 61204,
     "dota2": 600,
     "wewereheretogether": 1080
   },
-  "updatedAt": "2026-12-16T21:03:06.000Z"
+  "updatedAt": "2026-12-16T21:06:06.000Z"
 }
