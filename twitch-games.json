@@ -1,13 +1,8 @@
 {
   "startedAt": "2026-11-19T22:06:40.000Z",
-  "last": {
-    "category": "petitplanet",
-    "at": 1797460386,
-    "uptime": 13549,
-    "streamId": "317495167446"
-  },
+  "last": null,
   "collector": "hp",
-  "heartbeatAt": "2026-12-16T22:33:06.298Z",
+  "heartbeatAt": "2026-12-16T22:36:06.301Z",
   "archives": [
     {
       "id": "2960549336",
