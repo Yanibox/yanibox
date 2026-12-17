@@ -2,7 +2,7 @@
   "startedAt": "2026-11-19T22:06:40.000Z",
   "last": null,
   "collector": "hp",
-  "heartbeatAt": "2026-12-17T09:04:07.823Z",
+  "heartbeatAt": "2026-12-17T09:07:07.827Z",
   "archives": [
     {
       "id": "2960549336",
@@ -59,23 +59,9 @@
       "startedAt": "2026-12-03T18:55:21Z",
       "duration": "3h20m14s",
       "streamId": "317462064084"
-    },
-    {
-      "id": "2947307689",
-      "title": "🦕 ТАМ ЧЕТ С @agent_kycb и @basila #106 | !тг !tts",
-      "startedAt": "2026-12-02T19:06:30Z",
-      "duration": "3h12m6s",
-      "streamId": "317455285844"
-    },
-    {
-      "id": "2947286131",
-      "title": "🦕 ТАМ ЧЕТ С @agent_kycb и @basila #106 | !тг !tts",
-      "startedAt": "2026-12-02T18:42:18Z",
-      "duration": "22m50s",
-      "streamId": "317398490838"
     }
   ],
-  "archivesCheckedAt": "2026-12-17T03:07:07.460Z",
+  "archivesCheckedAt": "2026-12-17T09:07:08.205Z",
   "version": 2,
   "categories": {
     "justchatting": {
