@@ -2,13 +2,13 @@
   "startedAt": "2026-11-19T22:06:40.000Z",
   "last": null,
   "collector": "hp",
-  "heartbeatAt": "2026-12-17T03:04:07.134Z",
+  "heartbeatAt": "2026-12-17T03:07:07.139Z",
   "archives": [
     {
       "id": "2960549336",
       "title": "🦕ТУГЕЗЕР С @agent_kycb #114 | !тг !tts",
       "startedAt": "2026-12-16T18:47:22Z",
-      "duration": "2h18m44s",
+      "duration": "3h46m5s",
       "streamId": "317495167446"
     },
     {
@@ -75,7 +75,7 @@
       "streamId": "317398490838"
     }
   ],
-  "archivesCheckedAt": "2026-12-16T21:06:06.355Z",
+  "archivesCheckedAt": "2026-12-17T03:07:07.460Z",
   "version": 2,
   "categories": {
     "justchatting": {
