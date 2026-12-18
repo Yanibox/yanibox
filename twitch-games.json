@@ -2,7 +2,7 @@
   "startedAt": "2026-11-19T22:06:40.000Z",
   "last": null,
   "collector": "hp",
-  "heartbeatAt": "2026-12-18T09:10:06.317Z",
+  "heartbeatAt": "2026-12-18T09:13:06.310Z",
   "archives": [
     {
       "id": "2960549336",
@@ -52,16 +52,9 @@
       "startedAt": "2026-12-04T18:45:15Z",
       "duration": "2h22m29s",
       "streamId": "317374683733"
-    },
-    {
-      "id": "2948198367",
-      "title": "🦕 СМОТРИМ ЗАКАЗЫ ЗРИТЕЛЕЙ #107 | !тг !tts",
-      "startedAt": "2026-12-03T18:55:21Z",
-      "duration": "3h20m14s",
-      "streamId": "317462064084"
     }
   ],
-  "archivesCheckedAt": "2026-12-18T03:13:06.258Z",
+  "archivesCheckedAt": "2026-12-18T09:13:06.629Z",
   "version": 2,
   "categories": {
     "justchatting": {
