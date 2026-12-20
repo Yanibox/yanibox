@@ -2,7 +2,7 @@
   "startedAt": "2026-11-19T22:06:40.000Z",
   "last": null,
   "collector": "hp",
-  "heartbeatAt": "2026-12-20T09:19:11.082Z",
+  "heartbeatAt": "2026-12-20T09:22:11.084Z",
   "archives": [
     {
       "id": "2960549336",
@@ -38,16 +38,9 @@
       "startedAt": "2026-12-07T18:40:30Z",
       "duration": "4h28m8s",
       "streamId": "317398064341"
-    },
-    {
-      "id": "2950247465",
-      "title": "🦕 ЗАКАЗЫ ПАПЕЩЕКОВ  #109 | !тг !tts",
-      "startedAt": "2026-12-05T19:06:52Z",
-      "duration": "3h27m50s",
-      "streamId": "317420705622"
     }
   ],
-  "archivesCheckedAt": "2026-12-20T03:22:10.482Z",
+  "archivesCheckedAt": "2026-12-20T09:22:11.388Z",
   "version": 2,
   "categories": {
     "justchatting": {
