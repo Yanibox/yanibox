@@ -2,12 +2,12 @@
   "startedAt": "2026-11-19T22:06:40.000Z",
   "last": {
     "category": "goodeer",
-    "at": 1797883996,
-    "uptime": 4902,
+    "at": 1797884176,
+    "uptime": 5082,
     "streamId": "317589201876"
   },
   "collector": "hp",
-  "heartbeatAt": "2026-12-21T20:13:16.336Z",
+  "heartbeatAt": "2026-12-21T20:16:16.341Z",
   "archives": [
     {
       "id": "2960549336",
@@ -198,7 +198,7 @@
     {
       "category": "goodeer",
       "start": 1797881896,
-      "end": 1797883996,
+      "end": 1797884176,
       "streamId": "317589201876"
     }
   ],
@@ -208,7 +208,7 @@
     "petitplanet": 66424,
     "dota2": 600,
     "wewereheretogether": 1080,
-    "goodeer": 2100
+    "goodeer": 2280
   },
-  "updatedAt": "2026-12-21T20:13:16.000Z"
+  "updatedAt": "2026-12-21T20:16:16.000Z"
 }
