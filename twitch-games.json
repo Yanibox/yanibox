@@ -1,8 +1,13 @@
 {
   "startedAt": "2026-11-19T22:06:40.000Z",
-  "last": null,
+  "last": {
+    "category": "justchatting",
+    "at": 1797879136,
+    "uptime": 42,
+    "streamId": "317589201876"
+  },
   "collector": "hp",
-  "heartbeatAt": "2026-12-21T18:49:16.224Z",
+  "heartbeatAt": "2026-12-21T18:52:16.236Z",
   "archives": [
     {
       "id": "2960549336",
