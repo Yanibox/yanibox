@@ -4,20 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta name="description" content="Afterchat: очередь фильмов за баллы Twitch, рейтинг зрителей и канал со стримами.">
-  <meta name="theme-color" content="#1a080a">
+  <meta name="description" content="Afterchat: фильмы за баллы Twitch, расписание стримов Yanibox, игры и рейтинг зрителей.">
+  <meta name="theme-color" content="#1e1116">
   <title>Afterchat · Главная</title>
   <link rel="stylesheet" href="style.css?v=smooth-wallpaper">
   <link rel="stylesheet" href="showcase.css?v=compact">
-  <link rel="stylesheet" href="home.css?v=games">
+  <link rel="stylesheet" href="home.css?v=after-stream">
 </head>
 <body class="showcase home">
+  <a class="home-skip" href="#main">К содержанию</a>
   <header class="top"><div class="wrap top-inner">
     <a class="brand" href="./" aria-current="page"><span class="mark" aria-hidden="true"></span> Afterchat</a>
     <a class="nav-link" href="admin.html">Панель стримера</a>
   </div></header>
   <div class="wrap">
-    <nav class="site-tabs" aria-label="Разделы витрины">
+    <nav class="site-tabs" aria-label="Основные разделы">
       <a href="./" aria-current="page">Главная</a>
       <a href="films.html">Заказы зрителей</a>
       <a href="games.html">Игры</a>
@@ -26,55 +27,59 @@
       <a href="profile.html">Профиль</a>
     </nav>
   </div>
-  <main class="wrap home-main">
+  <main class="wrap home-main" id="main" tabindex="-1">
     <section class="home-hero" aria-labelledby="home-title">
       <div class="home-intro">
-        <h1 id="home-title">Afterchat<span>.</span></h1>
-        <p>Выбираем фильмы за баллы Twitch, смотрим стримы и считаем часы в чате.</p>
-        <a class="button primary" href="#sections">Смотреть разделы</a>
+        <p class="home-kicker">Стримы Yanibox</p>
+        <h1 id="home-title">После эфира<span>.</span></h1>
+        <p class="home-description">Фильмы за баллы Twitch, игры со стримов и рейтинг зрителей.</p>
+        <div class="home-actions">
+          <a class="button primary" href="films.html">К фильмам</a>
+          <a class="home-twitch-link" href="https://www.twitch.tv/yanibox">На Twitch</a>
+        </div>
       </div>
-      <div class="home-art" aria-hidden="true">
-        <div class="home-orbit home-orbit-wide"></div>
-        <div class="home-orbit home-orbit-tall"></div>
-        <div class="home-glass"><span class="home-play"></span></div>
-      </div>
+      <a class="home-ticket" href="schedule.html" aria-labelledby="ticket-kicker ticket-title" aria-describedby="ticket-caption">
+        <span class="home-kicker" id="ticket-kicker">Расписание</span>
+        <span class="home-ticket-title" id="ticket-title">Когда следующий стрим?</span>
+        <span class="home-ticket-footer"><span id="ticket-caption">Эфиры и кинопоказы</span><span class="home-arrow" aria-hidden="true">→</span></span>
+      </a>
     </section>
-    <nav id="sections" class="home-sections" aria-labelledby="sections-title">
-      <h2 id="sections-title">Разделы</h2>
-      <ul class="home-grid">
+    <nav id="sections" class="home-sections" aria-labelledby="sections-title" tabindex="-1">
+      <h2 id="sections-title">На сайте</h2>
+      <ul class="home-grid" role="list">
         <li>
           <a class="home-link" href="films.html">
-            <span class="home-icon home-icon-film" aria-hidden="true"></span>
             <h3>Заказы зрителей</h3>
-            <p>Очередь заказов за баллы канала и оценки просмотренных фильмов.</p>
+            <p>Что заказали за баллы канала и как оценили просмотренные фильмы.</p>
+            <span class="home-arrow" aria-hidden="true">→</span>
           </a>
         </li>
         <li>
           <a class="home-link" href="watchtime.html">
-            <span class="home-icon home-icon-time" aria-hidden="true"></span>
             <h3>Время просмотра</h3>
-            <p>Рейтинг зрителей и статистика по нику Twitch.</p>
+            <p>Найди себя в рейтинге по нику Twitch.</p>
+            <span class="home-arrow" aria-hidden="true">→</span>
           </a>
         </li>
         <li>
           <a class="home-link" href="games.html">
-            <span class="home-icon home-icon-game" aria-hidden="true"></span>
             <h3>Игры</h3>
-            <p>Что играем, что прошли и сколько времени провели в игре на стриме.</p>
+            <p>Во что играем, что прошли и сколько времени это заняло.</p>
+            <span class="home-arrow" aria-hidden="true">→</span>
           </a>
         </li>
         <li>
           <a class="home-link" href="schedule.html">
-            <span class="home-icon home-icon-stream" aria-hidden="true"></span>
             <h3>Расписание</h3>
             <p>Ближайшие стримы и кинопоказы.</p>
+            <span class="home-arrow" aria-hidden="true">→</span>
           </a>
         </li>
         <li>
-          <a class="home-link" href="https://www.twitch.tv/yanibox">
-            <span class="home-icon home-icon-stream" aria-hidden="true"></span>
-            <h3>Канал на Twitch</h3>
-            <p>Прямые эфиры и записи стримов.</p>
+          <a class="home-link" href="profile.html">
+            <h3>Профиль</h3>
+            <p>Твоя статистика и оценки фильмов.</p>
+            <span class="home-arrow" aria-hidden="true">→</span>
           </a>
         </li>
       </ul>
