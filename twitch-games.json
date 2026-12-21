@@ -2,13 +2,20 @@
   "startedAt": "2026-11-19T22:06:40.000Z",
   "last": {
     "category": "goodeer",
-    "at": 1797887956,
-    "uptime": 8862,
+    "at": 1797888136,
+    "uptime": 9042,
     "streamId": "317589201876"
   },
   "collector": "hp",
-  "heartbeatAt": "2026-12-21T21:19:16.482Z",
+  "heartbeatAt": "2026-12-21T21:22:16.492Z",
   "archives": [
+    {
+      "id": "2965129628",
+      "title": "🦕 ПУГАЕМСЯ С @agent_kycb @basila @slq3u3a7d #115 | !тг !tts",
+      "startedAt": "2026-12-21T18:51:39Z",
+      "duration": "2h30m37s",
+      "streamId": "317589201876"
+    },
     {
       "id": "2960549336",
       "title": "🦕ТУГЕЗЕР С @agent_kycb #114 | !тг !tts",
@@ -45,7 +52,7 @@
       "streamId": "317398064341"
     }
   ],
-  "archivesCheckedAt": "2026-12-21T15:22:16.099Z",
+  "archivesCheckedAt": "2026-12-21T21:22:16.794Z",
   "version": 2,
   "categories": {
     "justchatting": {
@@ -198,7 +205,7 @@
     {
       "category": "goodeer",
       "start": 1797881896,
-      "end": 1797887956,
+      "end": 1797888136,
       "streamId": "317589201876"
     }
   ],
@@ -208,7 +215,7 @@
     "petitplanet": 66424,
     "dota2": 600,
     "wewereheretogether": 1080,
-    "goodeer": 6060
+    "goodeer": 6240
   },
-  "updatedAt": "2026-12-21T21:19:16.000Z"
+  "updatedAt": "2026-12-21T21:22:16.000Z"
 }
