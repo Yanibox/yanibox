@@ -102,3 +102,11 @@ body.showcase::before{content:none}
  .showcase #game-detail{padding:16px}
 }
 @media(prefers-reduced-motion:reduce){.showcase :is(a,button,input,select,.card,.archive-cover img){transition:none}}
+/* Selected controls must win over the generic button treatment. */
+.showcase .game-tabs button[type="button"][aria-pressed="true"],
+.showcase .watchtime-metrics button[data-watchtime-metric][aria-pressed="true"]{
+  color:var(--mark-ink);
+  background:var(--accent);
+  border-color:transparent;
+  box-shadow:inset 0 -2px 0 #3f2a565c;
+}
