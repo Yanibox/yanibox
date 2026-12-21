@@ -175,3 +175,36 @@
   }
   .home .site-tabs a { font-size: .78rem; text-align: left; justify-content: flex-start; }
 }
+
+/* Original club mascot; the schedule stays a single real link. */
+.home .home-ticket {
+  position: relative;
+  isolation: isolate;
+  grid-template-columns: minmax(0, 1fr) minmax(80px, .7fr);
+  grid-template-rows: auto 1fr auto;
+  gap: 12px 4px;
+  min-height: 220px;
+}
+.home .home-ticket > .home-kicker { grid-area: 1 / 1 / 2 / -1; }
+.home .home-ticket-title {
+  grid-area: 2 / 1;
+  max-width: 13ch;
+  font-size: clamp(1.7rem, 3.8vw, 3.35rem);
+  margin-right: -6px;
+  z-index: 1;
+}
+.home .home-mascot {
+  display: block;
+  grid-area: 1 / 2 / 3;
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  align-self: center;
+  pointer-events: none;
+}
+.home .home-ticket-footer { grid-area: 3 / 1 / 4 / -1; }
+@media (max-width: 680px) {
+  .home .home-ticket { min-height: 0; gap: 8px 4px; }
+  .home .home-ticket-title { font-size: clamp(1.55rem, 5.3vw, 2.45rem); }
+  .home .home-mascot { max-width: 154px; justify-self: end; }
+}

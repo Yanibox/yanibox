@@ -8,8 +8,11 @@
   <link rel="stylesheet" href="style.css?v=planning">
   <link rel="stylesheet" href="showcase.css?v=owner-editor">
   <script type="module" src="catalog.mjs?v=owner-editor"></script>
+  <link rel="stylesheet" href="club.css?v=club-1">
+  <script type="module" src="poster-quiz.mjs?v=club-1"></script>
 </head>
 <body class="showcase">
+  <a class="club-skip" href="#films">К содержанию</a>
   <header class="top"><div class="wrap top-inner">
     <a class="brand" href="./"><span class="mark" aria-hidden="true"></span> Afterchat</a>
     <a class="nav-link" href="admin.html">Панель стримера</a>
@@ -17,23 +20,23 @@
   <main class="wrap">
     <nav class="site-tabs" aria-label="Разделы витрины">
       <a href="./">Главная</a>
-      <a href="films.html" aria-current="page">Заказы зрителей</a>
+      <a href="films.html" aria-current="page">Кино</a>
       <a href="games.html">Игры</a>
-      <a href="schedule.html">Расписание</a>
-      <a href="watchtime.html">Время просмотра</a>
+      <a href="schedule.html">Эфиры</a>
+      <a href="watchtime.html">Зрители</a>
       <a href="profile.html">Профиль</a>
     </nav>
-    <section id="films" class="library" aria-labelledby="list-title">
+    <section id="films" tabindex="-1" class="library" aria-labelledby="list-title">
       <header class="library-header">
         <div>
-          <h1 id="list-title">Заказы <em>зрителей</em></h1>
-          <p class="muted">Очередь заказов и оценки после просмотра</p>
+          <h1 id="list-title">Кино <em>Afterchat</em></h1>
+          <p class="muted">Фильмы из очереди, запланированные показы и оценки после просмотра.</p>
         </div>
         <p id="summary" class="muted" aria-live="polite"></p>
       </header>
       <div class="filters">
         <label class="visually-hidden" for="search">Поиск фильма</label>
-        <input id="search" type="search" placeholder="Поиск по названию или зрителю">
+        <input id="search" type="search" placeholder="Название фильма или ник">
         <label class="visually-hidden" for="category">Категория</label>
         <select id="category"><option value="">Все категории</option></select>
         <label class="visually-hidden" for="status">Статус</label>
@@ -63,6 +66,12 @@
       <p id="owner-controls-hint" class="hint" hidden>Управление фильмами включено. «Посмотрели» сохраняет сегодняшнюю дату по Москве. Все действия публикуются на сайте.</p>
       <p id="owner-feedback" class="hint owner-feedback" role="status" aria-live="polite"></p>
       <p id="catalog-message" class="muted" role="status">Загружаем список…</p>
+      <details class="panel poster-quiz" hidden>
+        <summary>Мини-игра: «Постер врёт»</summary>
+        <section data-poster-quiz aria-label="Постер врёт">
+          <p>Один сюжет настоящий, два придуманы. Какой снимали?</p>
+        </section>
+      </details>
       <div id="cards" class="cards"></div>
     </section>
   </main>

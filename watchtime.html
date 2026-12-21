@@ -4,12 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <title>Время просмотра · Afterchat</title>
+  <meta name="description" content="Клуб зрителей Yanibox: рейтинг по времени просмотра и количеству сообщений в чате Twitch.">
+  <title>Клуб зрителей · Afterchat</title>
   <link rel="stylesheet" href="style.css?v=smooth-wallpaper">
   <link rel="stylesheet" href="showcase.css?v=compact">
-  <script type="module" src="watchtime.mjs"></script>
+  <script type="module" src="watchtime.mjs?v=viewer-club"></script>
+  <link rel="stylesheet" href="club.css?v=club-1">
 </head>
-<body class="showcase">
+<body class="showcase viewer-club">
   <header class="top"><div class="wrap top-inner">
     <a class="brand" href="./"><span class="mark" aria-hidden="true"></span> Afterchat</a>
     <a class="nav-link" href="admin.html">Панель стримера</a>
@@ -17,24 +19,33 @@
   <main class="wrap">
     <nav class="site-tabs" aria-label="Разделы витрины">
       <a href="./">Главная</a>
-      <a href="films.html">Заказы зрителей</a>
+      <a href="films.html">Кино</a>
       <a href="games.html">Игры</a>
-      <a href="schedule.html">Расписание</a>
-      <a href="watchtime.html" aria-current="page">Время просмотра</a>
+      <a href="schedule.html">Эфиры</a>
+      <a href="watchtime.html" aria-current="page">Зрители</a>
       <a href="profile.html">Профиль</a>
     </nav>
-    <section class="library watchtime" aria-labelledby="watchtime-title">
+    <section class="library watchtime" aria-labelledby="watchtime-title" id="club-content" tabindex="-1">
       <header class="section-head">
-        <h1 id="watchtime-title">Время <em>просмотра</em></h1>
-        <a class="nav-link" href="https://yanibox.streaming.lv/?channel_tops&amp;type=uptime&amp;period=global">Источник WizeBot ↗</a>
+        <div>
+          <p class="club-kicker">Yanibox / Twitch</p>
+          <h1 id="watchtime-title">Клуб зрителей</h1>
+          <p class="club-lead">Рейтинг по времени просмотра и сообщениям в чате.</p>
+        </div>
+        <a id="watchtime-source" class="nav-link" href="https://yanibox.streaming.lv/?channel_tops&amp;type=uptime&amp;period=global">Источник WizeBot ↗</a>
       </header>
-      <div class="panel">
+      <div id="watchtime-panel" class="panel" data-metric="time">
+        <div class="watchtime-metrics" role="group" aria-label="Показатель рейтинга">
+          <button type="button" data-watchtime-metric="time" aria-pressed="true" aria-controls="watchtime-table">Время просмотра</button>
+          <button type="button" data-watchtime-metric="messages" aria-pressed="false" aria-controls="watchtime-table">Сообщения</button>
+        </div>
+        <p id="watchtime-scope" class="watchtime-scope" hidden>За всё время. На Afterchat нет разбивки сообщений по датам.</p>
         <div class="watchtime-filters">
           <div>
             <label for="viewer-search">Зритель</label>
-            <input id="viewer-search" type="search" placeholder="Поиск по нику Twitch" autocomplete="off">
+            <input id="viewer-search" type="search" placeholder="Поиск по нику Twitch" autocomplete="off" autocapitalize="none" spellcheck="false">
           </div>
-          <div>
+          <div id="watchtime-period-field">
             <label for="period">Период</label>
             <select id="period">
               <option value="global">За всё время</option>
@@ -62,8 +73,9 @@
         </div>
         <p id="watchtime-status" class="muted" role="status">Загружаем статистику…</p>
         <p id="watchtime-details" class="hint" hidden></p>
+        <button id="watchtime-clear-rank" type="button" hidden>Показать все места</button>
         <table id="watchtime-table" class="watchtime-table" aria-label="Рейтинг зрителей по времени просмотра" hidden>
-          <thead><tr><th scope="col">Место</th><th scope="col">Зритель</th><th scope="col">Время</th></tr></thead>
+          <thead><tr><th scope="col">Место</th><th scope="col">Зритель</th><th id="watchtime-value" scope="col">Время</th></tr></thead>
           <tbody id="watchtime-rows"></tbody>
         </table>
       </div>

@@ -12,7 +12,7 @@ const publicFiles = [
   '.nojekyll', 'index.html', 'films.html', 'profile.html', 'admin.html', 'style.css', 'core.mjs',
   'admin.mjs', 'catalog.mjs', 'film-ratings.mjs', 'viewer-account.mjs', 'profile.mjs', 'github.mjs', 'twitch.mjs', 'movie-info.mjs',
   'data/movies.json', 'watchtime.html', 'watchtime.mjs', 'watchtime-period.mjs', 'showcase.css', 'home.css',
-  'data/cinema-wallpaper.webp', 'data/schedule.json', 'schedule.html', 'schedule.mjs',
+  'data/cinema-wallpaper.webp', 'club.css', 'data/club-cat.svg', 'cassette.mjs', 'poster-quiz.mjs', 'data/schedule.json', 'schedule.html', 'schedule.mjs',
   'schedule-data.mjs', 'schedule-admin.mjs', 'games-admin.mjs', 'showcase-owner.mjs',
   'games.html', 'games.css', 'games.mjs', 'games-data.mjs', 'game-history-data.mjs', 'game-plans.mjs', 'data/games.json',
   'twitch-service-config.mjs', 'data/twitch-service.json', 'showcase-owner-data.mjs'

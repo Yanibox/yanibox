@@ -8,8 +8,11 @@
   <link rel="stylesheet" href="style.css?v=smooth-wallpaper">
   <link rel="stylesheet" href="showcase.css?v=compact">
   <script type="module" src="profile.mjs?v=twitch-label"></script>
+  <link rel="stylesheet" href="club.css?v=club-1">
+  <script type="module" src="cassette.mjs?v=club-1"></script>
 </head>
 <body class="showcase">
+  <a class="club-skip" href="#viewer-profile">К содержанию</a>
   <header class="top"><div class="wrap top-inner">
     <a class="brand" href="./"><span class="mark" aria-hidden="true"></span> Afterchat</a>
     <a class="nav-link" href="admin.html">Панель стримера</a>
@@ -17,15 +20,15 @@
   <main class="wrap">
     <nav class="site-tabs" aria-label="Разделы витрины">
       <a href="./">Главная</a>
-      <a href="films.html">Заказы зрителей</a>
+      <a href="films.html">Кино</a>
       <a href="games.html">Игры</a>
-      <a href="schedule.html">Расписание</a>
-      <a href="watchtime.html">Время просмотра</a>
+      <a href="schedule.html">Эфиры</a>
+      <a href="watchtime.html">Зрители</a>
       <a href="profile.html" aria-current="page">Профиль</a>
     </nav>
-    <section class="library" id="viewer-profile" aria-labelledby="viewer-title">
+    <section class="library" id="viewer-profile" tabindex="-1" aria-labelledby="viewer-title">
       <header class="library-header">
-        <div><h1 id="viewer-title">Профиль</h1></div>
+        <div><p class="club-kicker">Клуб зрителей</p><h1 id="viewer-title">Мой <em>профиль</em></h1></div>
         <div class="viewer-identity" hidden>
           <div><p class="viewer-name"></p><p class="hint viewer-handle"></p></div>
         </div>
@@ -110,6 +113,21 @@
         </details>
       </div>
       <p class="hint viewer-message" role="status">Проверяем вход…</p>
+      <section class="panel cassette" data-cassette aria-labelledby="cassette-title">
+        <p class="club-kicker">Сохранённые моменты</p>
+        <h2 id="cassette-title">Моя кассета</h2>
+        <p class="hint">Добавь клип или запись Twitch, чтобы потом не искать. Кассета остаётся в этом браузере, без входа и синхронизации.</p>
+        <form>
+          <div><label for="cassette-url">Ссылка Twitch</label>
+          <input id="cassette-url" name="moment-url" type="url" maxlength="1000" required placeholder="https://…" autocomplete="off"></div>
+          <div><label for="cassette-name">Название момента</label>
+          <input id="cassette-name" name="moment-title" type="text" maxlength="80" required placeholder="Тот самый скример"></div>
+          <button class="primary" type="submit">Сохранить момент</button>
+        </form>
+        <p class="hint" role="status"></p>
+        <p class="muted" data-cassette-empty>Пока нет сохранённых моментов.</p>
+        <ul aria-label="Сохранённые моменты"></ul>
+      </section>
       <details class="viewer-settings panel">
         <summary>Что хранит Afterchat</summary>
         <p>Логин Afterchat и хеш пароля. После привязки сохраняются ID и логин Twitch, оценки фильмов и счётчик смайлов канала. Для регистрации email и пароль Twitch не нужны. Команду привязки бот обрабатывает без сохранения текста.</p>

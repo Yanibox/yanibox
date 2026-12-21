@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 210" fill="none">
+  <ellipse cx="125" cy="188" rx="76" ry="12" fill="#17112d" opacity=".7"/>
+  <path d="M37 68v24m-12-12h24M190 31v21m-10-10h20M211 115v16m-8-8h16" stroke="#ffe0a6" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="60" cy="40" r="3" fill="#f3a5bf"/>
+  <circle cx="183" cy="82" r="3" fill="#d4b8ff"/>
+  <path d="M155 159c31 14 53 5 50-14-2-12-15-13-20-4-7 12-15 9-27 4" fill="#b398ee" stroke="#292040" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M84 136c-14 16-9 45 14 49h58c23-6 28-33 10-49z" fill="#ad91ed" stroke="#292040" stroke-width="5"/>
+  <path d="M60 96c0-15 7-26 16-34l-2-34a5 5 0 0 1 8-4l32 23a88 88 0 0 1 28 1l34-21a5 5 0 0 1 7 5l-4 35c9 9 14 19 14 32 0 30-28 47-66 47-39 0-67-18-67-50Z" fill="#e1cfff" stroke="#292040" stroke-width="5" stroke-linejoin="round"/>
+  <path d="m85 57-1-20 21 15m55 2 14-13-2 22" fill="#f6aac3"/>
+  <path d="M111 53c7 5 15 7 23 6 6 0 12-2 18-6" stroke="#ba9dee" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="104" cy="93" rx="6" ry="10" fill="#2a2140"/>
+  <ellipse cx="151" cy="93" rx="6" ry="10" fill="#2a2140"/>
+  <circle cx="105.5" cy="90" r="2" fill="#fff7ff"/>
+  <circle cx="152.5" cy="90" r="2" fill="#fff7ff"/>
+  <ellipse cx="84" cy="105" rx="9" ry="5" fill="#f4a7c1"/>
+  <ellipse cx="170" cy="105" rx="9" ry="5" fill="#f4a7c1"/>
+  <path d="m124 105 3 2 3-2m-3 2c-2 6-7 7-10 3m10-3c2 6 7 7 10 3" stroke="#382549" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="rotate(-8 127 157)">
+   <rect x="91" y="136" width="72" height="43" rx="8" fill="#ffe0a6" stroke="#352443" stroke-width="4"/>
+   <rect x="100" y="144" width="54" height="15" rx="5" fill="#504166"/>
+   <circle cx="109" cy="151.5" r="4" fill="#fff0cf"/>
+   <circle cx="145" cy="151.5" r="4" fill="#fff0cf"/>
+   <path d="M106 173l5-8h31l5 8" fill="#f3a5bf" stroke="#352443" stroke-width="2" stroke-linejoin="round"/>
+  </g>
+  <path d="M91 141c-12 0-14 15-3 19 8 3 15-7 11-13-2-4-5-6-8-6Zm72 2c12 0 15 14 5 19-8 4-16-5-13-12 1-4 5-7 8-7Z" fill="#e1cfff" stroke="#292040" stroke-width="4"/>
+</svg>

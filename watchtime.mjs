@@ -1,5 +1,13 @@
 import { compareSnapshots, dateInMoscow, formatDuration, periodDates, shiftDays } from './watchtime-period.mjs';
 
+const panel = document.getElementById('watchtime-panel');
+const metricButtons = document.querySelectorAll('[data-watchtime-metric]');
+const periodField = document.getElementById('watchtime-period-field');
+const scope = document.getElementById('watchtime-scope');
+const valueHeading = document.getElementById('watchtime-value');
+const source = document.getElementById('watchtime-source');
+const clearRank = document.getElementById('watchtime-clear-rank');
+const countFormat = new Intl.NumberFormat('ru-RU');
 const search = document.getElementById('viewer-search');
 const period = document.getElementById('period');
 const ranks = document.getElementById('rank-filter');
@@ -19,6 +27,7 @@ let snapshot;
 let failed = false;
 let refreshing = false;
 let selection = 0;
+let metric = 'time';
 let entry;
 let message = 'Загружаем статистику…';
 
@@ -26,26 +35,39 @@ function showDay(day) {
   return shortDate.format(new Date(day + 'T00:00:00Z'));
 }
 
+function isRecord(value) {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
+function messageEntry(reading) {
+  if (!Array.isArray(reading?.viewers) || !Number.isFinite(Date.parse(reading.updatedAt))) return undefined;
+  return reading.viewers.every(viewer => typeof viewer?.name === 'string' &&
+    Number.isSafeInteger(viewer.count) && viewer.count >= 0) ? reading : undefined;
+}
+
 function render() {
   const query = search.value.trim().replace(/^@/, '').toLowerCase();
+  const matches = viewer => viewer.name.toLowerCase().includes(query);
   const fragment = document.createDocumentFragment();
   const ranked = entry?.viewers ?? [];
   const limit = ranks.value ? Number(ranks.value) : ranked.length;
   let count = 0;
   for (const [index, viewer] of ranked.slice(0, limit).entries()) {
-    if (!viewer.name.toLowerCase().includes(query)) continue;
+    if (!matches(viewer)) continue;
     const row = document.createElement('tr');
     const badge = document.createElement('span');
     badge.className = index < 3 ? `rank rank-${index + 1}` : 'rank';
     badge.textContent = index + 1;
     row.insertCell().append(badge);
     row.insertCell().textContent = viewer.name;
-    row.insertCell().textContent = formatDuration(viewer.seconds);
+    row.insertCell().textContent = metric === 'messages' ? countFormat.format(viewer.count) : formatDuration(viewer.seconds);
     fragment.append(row);
     count++;
   }
   rows.replaceChildren(fragment);
   table.hidden = count === 0;
+  const outsideTop = Boolean(!count && query && ranks.value && ranked.some(matches));
+  clearRank.hidden = !outsideTop;
   details.hidden = !entry?.description;
   details.textContent = entry?.description ?? '';
 
@@ -54,12 +76,22 @@ function render() {
     return;
   }
   const date = new Date(entry.updatedAt);
+  let result;
+  if (count) result = `Зрителей ${count} из ${ranked.length}`;
+  else if (outsideTop) result = `В топ-${ranks.value} нет такого ника.`;
+  else if (query && ranked.length) result = 'Зритель не найден.';
+  else result = metric === 'messages' ? 'В рейтинге сообщений пока нет зрителей.' : 'За этот период пока нет зрителей в рейтинге.';
+  if (entry.description) {
+    status.textContent = result;
+    return;
+  }
+  if (!Number.isFinite(date.getTime())) {
+    status.textContent = `${result} · Время обновления неизвестно.`;
+    return;
+  }
   const outdated = failed || entry.stale || Date.now() - date.getTime() > 90 * 60 * 1000;
   const timestamp = dateFormat.format(date) + ' МСК';
-  const result = count ? `Зрителей ${count} из ${ranked.length}`
-    : query && ranked.length ? 'Зритель не найден в выбранных местах' : 'За этот период пока нет зрителей в рейтинге';
-  status.textContent = entry.description ? result
-    : `${result} · ${outdated ? 'Последние доступные данные' : 'Обновлено'} ${timestamp}`;
+  status.textContent = `${result} · ${outdated ? 'Последние доступные данные' : 'Обновлено'} ${timestamp}`;
 }
 
 async function loadDay(day) {
@@ -77,8 +109,15 @@ async function loadDay(day) {
 
 async function updatePeriod() {
   const request = ++selection;
+  const messages = metric === 'messages';
   const value = period.value;
-  dates.hidden = value !== 'custom';
+  dates.hidden = messages || value !== 'custom';
+  if (messages) {
+    entry = messageEntry(snapshot?.messages);
+    message = snapshot || failed ? 'Статистика сообщений WizeBot пока недоступна.' : 'Загружаем статистику…';
+    render();
+    return;
+  }
   const today = dateInMoscow(new Date());
   from.max = to.max = today;
   const days = snapshot?.days ?? [];
@@ -137,8 +176,10 @@ async function refresh() {
     const response = await fetch('data/watchtime.json', { cache: 'no-cache', signal: AbortSignal.timeout(10000) });
     if (!response.ok) throw new Error('Watchtime unavailable');
     const next = await response.json();
-    if (!next.periods || typeof next.periods !== 'object') throw new Error('Invalid watchtime snapshot');
-    snapshot = next;
+    if (!isRecord(next) || (!isRecord(next.periods) && !isRecord(next.messages))) {
+      throw new Error('Invalid watchtime snapshot');
+    }
+    snapshot = { ...next, periods: isRecord(next.periods) ? next.periods : {} };
     failed = false;
   } catch {
     failed = true;
@@ -148,6 +189,29 @@ async function refresh() {
   void updatePeriod();
 }
 
+for (const button of metricButtons) {
+  button.addEventListener('click', () => {
+    const next = button.dataset.watchtimeMetric;
+    if (metric === next) return;
+    metric = next;
+    const messages = metric === 'messages';
+    for (const control of metricButtons) control.setAttribute('aria-pressed', String(control === button));
+    panel.dataset.metric = metric;
+    periodField.hidden = messages;
+    scope.hidden = !messages;
+    valueHeading.textContent = messages ? 'Сообщения' : 'Время';
+    table.setAttribute('aria-label', messages ? 'Рейтинг зрителей по количеству сообщений' : 'Рейтинг зрителей по времени просмотра');
+    const url = new URL(source.href);
+    url.searchParams.set('type', messages ? 'message' : 'uptime');
+    source.href = url.href;
+    void updatePeriod();
+  });
+}
+clearRank.addEventListener('click', () => {
+  ranks.value = '';
+  ranks.focus();
+  render();
+});
 search.addEventListener('input', render);
 ranks.addEventListener('change', render);
 for (const control of [period, from, to]) control.addEventListener('change', updatePeriod);
