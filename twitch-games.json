@@ -2,7 +2,7 @@
   "startedAt": "2026-11-19T22:06:40.000Z",
   "last": null,
   "collector": "hp",
-  "heartbeatAt": "2026-12-22T09:19:17.877Z",
+  "heartbeatAt": "2026-12-22T09:22:17.887Z",
   "archives": [
     {
       "id": "2965129628",
@@ -38,16 +38,9 @@
       "startedAt": "2026-12-10T18:51:54Z",
       "duration": "3h18m49s",
       "streamId": "317454239446"
-    },
-    {
-      "id": "2952172473",
-      "title": "🦕 ЛУЧШАЯ ИГРА В МИРЕ ОБУЧАЕМ @agent_kycb #110 | !тг !tts",
-      "startedAt": "2026-12-07T18:40:30Z",
-      "duration": "4h28m8s",
-      "streamId": "317398064341"
     }
   ],
-  "archivesCheckedAt": "2026-12-22T03:22:17.726Z",
+  "archivesCheckedAt": "2026-12-22T09:22:18.190Z",
   "version": 2,
   "categories": {
     "justchatting": {
