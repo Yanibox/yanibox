@@ -2,13 +2,20 @@
   "startedAt": "2026-11-19T22:06:40.000Z",
   "last": {
     "category": "panicore",
-    "at": 1798060762,
-    "uptime": 8951,
+    "at": 1798060942,
+    "uptime": 9131,
     "streamId": "317511123797"
   },
   "collector": "hp",
-  "heartbeatAt": "2026-12-23T21:19:22.550Z",
+  "heartbeatAt": "2026-12-23T21:22:22.349Z",
   "archives": [
+    {
+      "id": "2966967069",
+      "title": "🦕 ПУГАЕМСЯ С @agent_kycb @vvvedma #116 | !тг !tts",
+      "startedAt": "2026-12-23T18:50:17Z",
+      "duration": "2h32m5s",
+      "streamId": "317511123797"
+    },
     {
       "id": "2965129628",
       "title": "🦕 ПУГАЕМСЯ С @agent_kycb @basila @slq3u3a7d #115 | !тг !tts",
@@ -45,7 +52,7 @@
       "streamId": "317454239446"
     }
   ],
-  "archivesCheckedAt": "2026-12-23T15:22:22.174Z",
+  "archivesCheckedAt": "2026-12-23T21:22:22.957Z",
   "version": 2,
   "categories": {
     "justchatting": {
@@ -221,7 +228,7 @@
     {
       "category": "panicore",
       "start": 1798055842,
-      "end": 1798060762,
+      "end": 1798060942,
       "streamId": "317511123797"
     }
   ],
@@ -232,7 +239,7 @@
     "dota2": 600,
     "wewereheretogether": 1080,
     "goodeer": 6660,
-    "panicore": 4920
+    "panicore": 5100
   },
-  "updatedAt": "2026-12-23T21:19:22.000Z"
+  "updatedAt": "2026-12-23T21:22:22.000Z"
 }
