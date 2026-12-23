@@ -2,12 +2,12 @@
   "startedAt": "2026-11-19T22:06:40.000Z",
   "last": {
     "category": "panicore",
-    "at": 1798062202,
-    "uptime": 10391,
+    "at": 1798062382,
+    "uptime": 10571,
     "streamId": "317511123797"
   },
   "collector": "hp",
-  "heartbeatAt": "2026-12-23T21:43:22.735Z",
+  "heartbeatAt": "2026-12-23T21:46:22.428Z",
   "archives": [
     {
       "id": "2966967069",
@@ -228,7 +228,7 @@
     {
       "category": "panicore",
       "start": 1798055842,
-      "end": 1798062202,
+      "end": 1798062382,
       "streamId": "317511123797"
     }
   ],
@@ -239,7 +239,7 @@
     "dota2": 600,
     "wewereheretogether": 1080,
     "goodeer": 6660,
-    "panicore": 6360
+    "panicore": 6540
   },
-  "updatedAt": "2026-12-23T21:43:22.000Z"
+  "updatedAt": "2026-12-23T21:46:22.000Z"
 }
