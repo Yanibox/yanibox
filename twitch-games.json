@@ -2,13 +2,27 @@
   "startedAt": "2026-11-19T22:06:40.000Z",
   "last": {
     "category": "ashenswarm",
-    "at": 1798147286,
-    "uptime": 4016,
+    "at": 1798147466,
+    "uptime": 4196,
     "streamId": "317610215636"
   },
   "collector": "hp",
-  "heartbeatAt": "2026-12-24T21:21:26.099Z",
+  "heartbeatAt": "2026-12-24T21:24:26.095Z",
   "archives": [
+    {
+      "id": "2967925750",
+      "title": "🦕 ЧТО-ТО ГОТИЧЕСКОЕ И ИНТЕРЕСНОЕ #117 | !тг !tts",
+      "startedAt": "2026-12-24T20:14:35Z",
+      "duration": "1h9m51s",
+      "streamId": "317610215636"
+    },
+    {
+      "id": "2967870663",
+      "title": "🦕 ЧТО-ТО ГОТИЧЕСКОЕ И ИНТЕРЕСНОЕ #117 | !тг !tts",
+      "startedAt": "2026-12-24T18:56:42Z",
+      "duration": "1h17m35s",
+      "streamId": "317609707220"
+    },
     {
       "id": "2966967069",
       "title": "🦕 ПУГАЕМСЯ С @agent_kycb @vvvedma #116 | !тг !tts",
@@ -52,7 +66,7 @@
       "streamId": "317454239446"
     }
   ],
-  "archivesCheckedAt": "2026-12-24T15:24:25.764Z",
+  "archivesCheckedAt": "2026-12-24T21:24:26.412Z",
   "version": 2,
   "categories": {
     "justchatting": {
@@ -281,7 +295,7 @@
     {
       "category": "ashenswarm",
       "start": 1798143326,
-      "end": 1798147286,
+      "end": 1798147466,
       "streamId": "317610215636"
     }
   ],
@@ -293,7 +307,7 @@
     "wewereheretogether": 1080,
     "goodeer": 6660,
     "panicore": 8640,
-    "ashenswarm": 4020
+    "ashenswarm": 4200
   },
-  "updatedAt": "2026-12-24T21:21:26.000Z"
+  "updatedAt": "2026-12-24T21:24:26.000Z"
 }
