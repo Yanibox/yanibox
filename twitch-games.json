@@ -1,13 +1,13 @@
 {
   "startedAt": "2026-11-19T22:06:40.000Z",
   "last": {
-    "category": "justchatting",
-    "at": 1798151066,
-    "uptime": 7796,
+    "category": "doometernal",
+    "at": 1798151246,
+    "uptime": 7976,
     "streamId": "317610215636"
   },
   "collector": "hp",
-  "heartbeatAt": "2026-12-24T22:24:26.195Z",
+  "heartbeatAt": "2026-12-24T22:27:26.210Z",
   "archives": [
     {
       "id": "2967925750",
@@ -108,6 +108,11 @@
       "name": "Ashen Swarm",
       "id": "2143097918",
       "poster": "https://static-cdn.jtvnw.net/ttv-boxart/2143097918-285x380.jpg"
+    },
+    "doometernal": {
+      "name": "DOOM Eternal",
+      "id": "506442",
+      "poster": "https://static-cdn.jtvnw.net/ttv-boxart/506442-285x380.jpg"
     }
   },
   "legacySeconds": {},
@@ -301,19 +306,26 @@
     {
       "category": "justchatting",
       "start": 1798150586,
-      "end": 1798151066,
+      "end": 1798151186,
+      "streamId": "317610215636"
+    },
+    {
+      "category": "doometernal",
+      "start": 1798151186,
+      "end": 1798151246,
       "streamId": "317610215636"
     }
   ],
   "seconds": {
-    "justchatting": 59607,
+    "justchatting": 59727,
     "dudetrustme": 8280,
     "petitplanet": 70385,
     "dota2": 600,
     "wewereheretogether": 1080,
     "goodeer": 6660,
     "panicore": 8640,
-    "ashenswarm": 7320
+    "ashenswarm": 7320,
+    "doometernal": 60
   },
-  "updatedAt": "2026-12-24T22:24:26.000Z"
+  "updatedAt": "2026-12-24T22:27:26.000Z"
 }
