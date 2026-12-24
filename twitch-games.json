@@ -2,13 +2,13 @@
   "startedAt": "2026-11-19T22:06:40.000Z",
   "last": null,
   "collector": "hp",
-  "heartbeatAt": "2026-12-24T03:19:23.198Z",
+  "heartbeatAt": "2026-12-24T03:22:23.209Z",
   "archives": [
     {
       "id": "2966967069",
       "title": "🦕 ПУГАЕМСЯ С @agent_kycb @vvvedma #116 | !тг !tts",
       "startedAt": "2026-12-23T18:50:17Z",
-      "duration": "2h32m5s",
+      "duration": "4h7m51s",
       "streamId": "317511123797"
     },
     {
@@ -47,7 +47,7 @@
       "streamId": "317454239446"
     }
   ],
-  "archivesCheckedAt": "2026-12-23T21:22:22.957Z",
+  "archivesCheckedAt": "2026-12-24T03:22:23.526Z",
   "version": 2,
   "categories": {
     "justchatting": {
