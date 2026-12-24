@@ -2,12 +2,12 @@
   "startedAt": "2026-11-19T22:06:40.000Z",
   "last": {
     "category": "justchatting",
-    "at": 1798150706,
-    "uptime": 7436,
+    "at": 1798150886,
+    "uptime": 7616,
     "streamId": "317610215636"
   },
   "collector": "hp",
-  "heartbeatAt": "2026-12-24T22:18:26.188Z",
+  "heartbeatAt": "2026-12-24T22:21:26.215Z",
   "archives": [
     {
       "id": "2967925750",
@@ -301,12 +301,12 @@
     {
       "category": "justchatting",
       "start": 1798150586,
-      "end": 1798150706,
+      "end": 1798150886,
       "streamId": "317610215636"
     }
   ],
   "seconds": {
-    "justchatting": 59247,
+    "justchatting": 59427,
     "dudetrustme": 8280,
     "petitplanet": 70385,
     "dota2": 600,
@@ -315,5 +315,5 @@
     "panicore": 8640,
     "ashenswarm": 7320
   },
-  "updatedAt": "2026-12-24T22:18:26.000Z"
+  "updatedAt": "2026-12-24T22:21:26.000Z"
 }
