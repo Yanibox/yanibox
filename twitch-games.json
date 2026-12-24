@@ -2,12 +2,12 @@
   "startedAt": "2026-11-19T22:06:40.000Z",
   "last": {
     "category": "ashenswarm",
-    "at": 1798145126,
-    "uptime": 1856,
+    "at": 1798145306,
+    "uptime": 2036,
     "streamId": "317610215636"
   },
   "collector": "hp",
-  "heartbeatAt": "2026-12-24T20:45:26.037Z",
+  "heartbeatAt": "2026-12-24T20:48:26.036Z",
   "archives": [
     {
       "id": "2966967069",
@@ -281,7 +281,7 @@
     {
       "category": "ashenswarm",
       "start": 1798143326,
-      "end": 1798145126,
+      "end": 1798145306,
       "streamId": "317610215636"
     }
   ],
@@ -293,7 +293,7 @@
     "wewereheretogether": 1080,
     "goodeer": 6660,
     "panicore": 8640,
-    "ashenswarm": 1860
+    "ashenswarm": 2040
   },
-  "updatedAt": "2026-12-24T20:45:26.000Z"
+  "updatedAt": "2026-12-24T20:48:26.000Z"
 }
