@@ -2,12 +2,12 @@
   "startedAt": "2026-11-19T22:06:40.000Z",
   "last": {
     "category": "doometernal",
-    "at": 1798152686,
-    "uptime": 9416,
+    "at": 1798152866,
+    "uptime": 9596,
     "streamId": "317610215636"
   },
   "collector": "hp",
-  "heartbeatAt": "2026-12-24T22:51:26.233Z",
+  "heartbeatAt": "2026-12-24T22:54:26.247Z",
   "archives": [
     {
       "id": "2967925750",
@@ -312,7 +312,7 @@
     {
       "category": "doometernal",
       "start": 1798151186,
-      "end": 1798152686,
+      "end": 1798152866,
       "streamId": "317610215636"
     }
   ],
@@ -325,7 +325,7 @@
     "goodeer": 6660,
     "panicore": 8640,
     "ashenswarm": 7320,
-    "doometernal": 1500
+    "doometernal": 1680
   },
-  "updatedAt": "2026-12-24T22:51:26.000Z"
+  "updatedAt": "2026-12-24T22:54:26.000Z"
 }
