@@ -2,13 +2,20 @@
   "startedAt": "2026-11-19T22:06:40.000Z",
   "last": {
     "category": "justchatting",
-    "at": 1798233929,
-    "uptime": 8353,
+    "at": 1798234109,
+    "uptime": 8533,
     "streamId": "317559161686"
   },
   "collector": "hp",
-  "heartbeatAt": "2026-12-25T21:25:29.566Z",
+  "heartbeatAt": "2026-12-25T21:28:29.581Z",
   "archives": [
+    {
+      "id": "2968655727",
+      "title": "🦕 ИГРАЕМ В КРИНЖ В @Agent_KYCb #118 | !тг !tts",
+      "startedAt": "2026-12-25T19:06:21Z",
+      "duration": "2h22m8s",
+      "streamId": "317559161686"
+    },
     {
       "id": "2967925750",
       "title": "🦕 ЧТО-ТО ГОТИЧЕСКОЕ И ИНТЕРЕСНОЕ #117 | !тг !tts",
@@ -59,7 +66,7 @@
       "streamId": "317517227476"
     }
   ],
-  "archivesCheckedAt": "2026-12-25T15:27:28.979Z",
+  "archivesCheckedAt": "2026-12-25T21:28:29.843Z",
   "version": 2,
   "categories": {
     "justchatting": {
@@ -328,12 +335,12 @@
     {
       "category": "justchatting",
       "start": 1798233089,
-      "end": 1798233929,
+      "end": 1798234109,
       "streamId": "317559161686"
     }
   ],
   "seconds": {
-    "justchatting": 64707,
+    "justchatting": 64887,
     "dudetrustme": 8280,
     "petitplanet": 70385,
     "dota2": 600,
@@ -344,5 +351,5 @@
     "doometernal": 2340,
     "sweetiesmotel": 3360
   },
-  "updatedAt": "2026-12-25T21:25:29.000Z"
+  "updatedAt": "2026-12-25T21:28:29.000Z"
 }
