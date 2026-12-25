@@ -1,13 +1,13 @@
 {
   "startedAt": "2026-11-19T22:06:40.000Z",
   "last": {
-    "category": "justchatting",
-    "at": 1798229609,
-    "uptime": 4033,
+    "category": "sweetiesmotel",
+    "at": 1798229789,
+    "uptime": 4213,
     "streamId": "317559161686"
   },
   "collector": "hp",
-  "heartbeatAt": "2026-12-25T20:13:29.350Z",
+  "heartbeatAt": "2026-12-25T20:16:29.349Z",
   "archives": [
     {
       "id": "2967925750",
@@ -106,6 +106,11 @@
       "name": "DOOM Eternal",
       "id": "506442",
       "poster": "https://static-cdn.jtvnw.net/ttv-boxart/506442-285x380.jpg"
+    },
+    "sweetiesmotel": {
+      "name": "Sweetie's Motel",
+      "id": "1789330541",
+      "poster": "https://static-cdn.jtvnw.net/ttv-boxart/1789330541-285x380.jpg"
     }
   },
   "legacySeconds": {},
@@ -311,12 +316,18 @@
     {
       "category": "justchatting",
       "start": 1798225589,
-      "end": 1798229609,
+      "end": 1798229729,
+      "streamId": "317559161686"
+    },
+    {
+      "category": "sweetiesmotel",
+      "start": 1798229729,
+      "end": 1798229789,
       "streamId": "317559161686"
     }
   ],
   "seconds": {
-    "justchatting": 63747,
+    "justchatting": 63867,
     "dudetrustme": 8280,
     "petitplanet": 70385,
     "dota2": 600,
@@ -324,7 +335,8 @@
     "goodeer": 6660,
     "panicore": 8640,
     "ashenswarm": 7320,
-    "doometernal": 2340
+    "doometernal": 2340,
+    "sweetiesmotel": 60
   },
-  "updatedAt": "2026-12-25T20:13:29.000Z"
+  "updatedAt": "2026-12-25T20:16:29.000Z"
 }
