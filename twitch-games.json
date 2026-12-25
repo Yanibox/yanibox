@@ -2,13 +2,13 @@
   "startedAt": "2026-11-19T22:06:40.000Z",
   "last": null,
   "collector": "hp",
-  "heartbeatAt": "2026-12-25T03:22:26.855Z",
+  "heartbeatAt": "2026-12-25T03:25:26.876Z",
   "archives": [
     {
       "id": "2967925750",
       "title": "🦕 ЧТО-ТО ГОТИЧЕСКОЕ И ИНТЕРЕСНОЕ #117 | !тг !tts",
       "startedAt": "2026-12-24T20:14:35Z",
-      "duration": "1h9m51s",
+      "duration": "2h51m4s",
       "streamId": "317610215636"
     },
     {
@@ -61,7 +61,7 @@
       "streamId": "317454239446"
     }
   ],
-  "archivesCheckedAt": "2026-12-24T21:24:26.412Z",
+  "archivesCheckedAt": "2026-12-25T03:25:27.211Z",
   "version": 2,
   "categories": {
     "justchatting": {
