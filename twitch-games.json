@@ -2,12 +2,12 @@
   "startedAt": "2026-11-19T22:06:40.000Z",
   "last": {
     "category": "sweetiesmotel",
-    "at": 1798231589,
-    "uptime": 6013,
+    "at": 1798231769,
+    "uptime": 6193,
     "streamId": "317559161686"
   },
   "collector": "hp",
-  "heartbeatAt": "2026-12-25T20:46:29.743Z",
+  "heartbeatAt": "2026-12-25T20:49:29.473Z",
   "archives": [
     {
       "id": "2967925750",
@@ -322,7 +322,7 @@
     {
       "category": "sweetiesmotel",
       "start": 1798229729,
-      "end": 1798231589,
+      "end": 1798231769,
       "streamId": "317559161686"
     }
   ],
@@ -336,7 +336,7 @@
     "panicore": 8640,
     "ashenswarm": 7320,
     "doometernal": 2340,
-    "sweetiesmotel": 1860
+    "sweetiesmotel": 2040
   },
-  "updatedAt": "2026-12-25T20:46:29.000Z"
+  "updatedAt": "2026-12-25T20:49:29.000Z"
 }
