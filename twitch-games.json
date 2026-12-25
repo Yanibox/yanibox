@@ -2,7 +2,7 @@
   "startedAt": "2026-11-19T22:06:40.000Z",
   "last": null,
   "collector": "hp",
-  "heartbeatAt": "2026-12-25T09:24:27.732Z",
+  "heartbeatAt": "2026-12-25T09:27:27.837Z",
   "archives": [
     {
       "id": "2967925750",
@@ -52,16 +52,9 @@
       "startedAt": "2026-12-11T18:48:38Z",
       "duration": "5h15m23s",
       "streamId": "317517227476"
-    },
-    {
-      "id": "2954918570",
-      "title": "🦕 ЭТОТ ПАРЕНЬ ХОЧЕТ ПОЛИТЬ ТВОЙ ОГУРЧИК #111 | !тг !tts",
-      "startedAt": "2026-12-10T18:51:54Z",
-      "duration": "3h18m49s",
-      "streamId": "317454239446"
     }
   ],
-  "archivesCheckedAt": "2026-12-25T03:25:27.211Z",
+  "archivesCheckedAt": "2026-12-25T09:27:28.163Z",
   "version": 2,
   "categories": {
     "justchatting": {
