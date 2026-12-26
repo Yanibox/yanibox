@@ -2,13 +2,20 @@
   "startedAt": "2026-11-19T22:06:40.000Z",
   "last": {
     "category": "justchatting",
-    "at": 1798320393,
-    "uptime": 9282,
+    "at": 1798320573,
+    "uptime": 9462,
     "streamId": "317533080149"
   },
   "collector": "hp",
-  "heartbeatAt": "2026-12-26T21:26:33.918Z",
+  "heartbeatAt": "2026-12-26T21:29:33.922Z",
   "archives": [
+    {
+      "id": "2969516186",
+      "title": "🦕 сдвг #118 | !тг !tts",
+      "startedAt": "2026-12-26T18:51:57Z",
+      "duration": "2h37m37s",
+      "streamId": "317533080149"
+    },
     {
       "id": "2968655727",
       "title": "🦕 ИГРАЕМ В КРИНЖ В @Agent_KYCb #118 | !тг !tts",
@@ -59,7 +66,7 @@
       "streamId": "317525052372"
     }
   ],
-  "archivesCheckedAt": "2026-12-26T15:28:33.377Z",
+  "archivesCheckedAt": "2026-12-26T21:29:34.230Z",
   "version": 2,
   "categories": {
     "justchatting": {
@@ -334,12 +341,12 @@
     {
       "category": "justchatting",
       "start": 1798311153,
-      "end": 1798320393,
+      "end": 1798320573,
       "streamId": "317533080149"
     }
   ],
   "seconds": {
-    "justchatting": 92068,
+    "justchatting": 92248,
     "dudetrustme": 8280,
     "petitplanet": 70385,
     "dota2": 600,
@@ -350,5 +357,5 @@
     "doometernal": 2340,
     "sweetiesmotel": 3360
   },
-  "updatedAt": "2026-12-26T21:26:33.000Z"
+  "updatedAt": "2026-12-26T21:29:33.000Z"
 }
