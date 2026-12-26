@@ -2,13 +2,13 @@
   "startedAt": "2026-11-19T22:06:40.000Z",
   "last": null,
   "collector": "hp",
-  "heartbeatAt": "2026-12-26T03:25:30.781Z",
+  "heartbeatAt": "2026-12-26T03:28:30.797Z",
   "archives": [
     {
       "id": "2968655727",
       "title": "🦕 ИГРАЕМ В КРИНЖ В @Agent_KYCb #118 | !тг !tts",
       "startedAt": "2026-12-25T19:06:21Z",
-      "duration": "2h22m8s",
+      "duration": "7h21m12s",
       "streamId": "317559161686"
     },
     {
@@ -61,7 +61,7 @@
       "streamId": "317517227476"
     }
   ],
-  "archivesCheckedAt": "2026-12-25T21:28:29.843Z",
+  "archivesCheckedAt": "2026-12-26T03:28:31.129Z",
   "version": 2,
   "categories": {
     "justchatting": {
