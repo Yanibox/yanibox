@@ -1,5 +1,5 @@
 {
-  "revision": "5cf9fb53-9d6a-4889-b4ce-15532a2bd996",
+  "revision": "35c51bba-c1ba-4bb2-9a32-536f5cc31ead",
   "items": [
     {
       "id": "sheet-films-order-17",
@@ -27,13 +27,13 @@
       "source": "",
       "rewardTitle": "Баллы",
       "category": "",
-      "status": "queued",
+      "status": "watched",
       "rating": null,
       "poster": "",
       "autoPoster": "https://st.kp.yandex.net/images/film_big/38905.jpg",
       "runtime": 115,
       "note": "",
-      "watchedOn": "",
+      "watchedOn": "2026-12-26",
       "orderedOn": "2026-11-07",
       "plannedOn": "",
       "plannedTime": "",
