@@ -2,13 +2,20 @@
   "startedAt": "2026-11-19T22:06:40.000Z",
   "last": {
     "category": "justchatting",
-    "at": 1798493379,
-    "uptime": 8225,
+    "at": 1798493559,
+    "uptime": 8405,
     "streamId": "317580755286"
   },
   "collector": "hp",
-  "heartbeatAt": "2026-12-28T21:29:39.514Z",
+  "heartbeatAt": "2026-12-28T21:32:39.519Z",
   "archives": [
+    {
+      "id": "2971424496",
+      "title": "🦕 Взрослые разговоры #120 | !тг !tts",
+      "startedAt": "2026-12-28T19:12:40Z",
+      "duration": "2h19m59s",
+      "streamId": "317580755286"
+    },
     {
       "id": "2969516186",
       "title": "🦕 сдвг #118 | !тг !tts",
@@ -59,7 +66,7 @@
       "streamId": "317495167446"
     }
   ],
-  "archivesCheckedAt": "2026-12-28T15:32:38.894Z",
+  "archivesCheckedAt": "2026-12-28T21:32:39.826Z",
   "version": 2,
   "categories": {
     "justchatting": {
@@ -340,12 +347,12 @@
     {
       "category": "justchatting",
       "start": 1798485219,
-      "end": 1798493379,
+      "end": 1798493559,
       "streamId": "317580755286"
     }
   ],
   "seconds": {
-    "justchatting": 108809,
+    "justchatting": 108989,
     "dudetrustme": 8280,
     "petitplanet": 70385,
     "dota2": 600,
@@ -356,5 +363,5 @@
     "doometernal": 2340,
     "sweetiesmotel": 3360
   },
-  "updatedAt": "2026-12-28T21:29:39.000Z"
+  "updatedAt": "2026-12-28T21:32:39.000Z"
 }
