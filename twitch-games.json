@@ -1,8 +1,13 @@
 {
   "startedAt": "2026-11-19T22:06:40.000Z",
-  "last": null,
+  "last": {
+    "category": "justchatting",
+    "at": 1798485279,
+    "uptime": 125,
+    "streamId": "317580755286"
+  },
   "collector": "hp",
-  "heartbeatAt": "2026-12-28T19:11:39.134Z",
+  "heartbeatAt": "2026-12-28T19:14:39.145Z",
   "archives": [
     {
       "id": "2969516186",
@@ -331,10 +336,16 @@
       "start": 1798311153,
       "end": 1798328974,
       "streamId": "317533080149"
+    },
+    {
+      "category": "justchatting",
+      "start": 1798485219,
+      "end": 1798485279,
+      "streamId": "317580755286"
     }
   ],
   "seconds": {
-    "justchatting": 100649,
+    "justchatting": 100709,
     "dudetrustme": 8280,
     "petitplanet": 70385,
     "dota2": 600,
@@ -345,5 +356,5 @@
     "doometernal": 2340,
     "sweetiesmotel": 3360
   },
-  "updatedAt": "2026-12-26T23:49:34.000Z"
+  "updatedAt": "2026-12-28T19:14:39.000Z"
 }
