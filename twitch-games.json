@@ -2,7 +2,7 @@
   "startedAt": "2026-11-19T22:06:40.000Z",
   "last": null,
   "collector": "hp",
-  "heartbeatAt": "2027-01-02T09:41:49.758Z",
+  "heartbeatAt": "2027-01-02T09:44:49.720Z",
   "archives": [
     {
       "id": "2972365977",
@@ -61,7 +61,7 @@
       "streamId": "317589201876"
     }
   ],
-  "archivesCheckedAt": "2027-01-02T03:44:49.386Z",
+  "archivesCheckedAt": "2027-01-02T09:44:50.034Z",
   "version": 2,
   "categories": {
     "justchatting": {
